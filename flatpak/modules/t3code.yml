@@ -68,8 +68,8 @@ test-commands:
 sources:
   - type: git
     url: https://github.com/pingdotgg/t3code.git
-    tag: v0.1.13
-    commit: bc0f04da94f64b5e487c598761a43b4cf06b2ac9
+    tag: v0.1.14
+    commit: c0eed7328db2609e5a535be704e90638aef1c111
     x-checker-data:
       type: json
       url: https://api.github.com/repos/pingdotgg/t3code/releases/latest
