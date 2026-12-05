@@ -1,5 +1,5 @@
 diff --git a/apps/server/src/preview/PreviewBrowserHost.test.ts b/apps/server/src/preview/PreviewBrowserHost.test.ts
-index 02ea6bedc4..d978bda5a0 100644
+index 0463d9eb23..6bcd31a757 100644
 --- a/apps/server/src/preview/PreviewBrowserHost.test.ts
 +++ b/apps/server/src/preview/PreviewBrowserHost.test.ts
 @@ -17,6 +17,8 @@ const LDD_IN_BARE_DEBIAN = `\tlinux-vdso.so.1 (0x00007ffd2d1f8000)
@@ -11,7 +11,7 @@ index 02ea6bedc4..d978bda5a0 100644
  
  const LOADER_ERROR =
    "chrome-headless-shell: error while loading shared libraries: libglib-2.0.so.0: cannot open shared object file: No such file or directory";
-@@ -102,6 +104,21 @@ describe("diagnoseLaunchFailure", () => {
+@@ -85,6 +87,21 @@ describe("diagnoseLaunchFailure", () => {
      }),
    );
  
@@ -76,10 +76,10 @@ index 6241ef9060..1cca3857aa 100644
      if (input.output.includes(NO_SANDBOX_SIGNATURE)) {
        // Playwright reports Chrome's refusal to sandbox as root as a sandbox failure too.
 diff --git a/apps/server/src/preview/ServerBrowser.ts b/apps/server/src/preview/ServerBrowser.ts
-index 6071e09b9d..1e88addc9b 100644
+index 82c43de8d3..42e8f73139 100644
 --- a/apps/server/src/preview/ServerBrowser.ts
 +++ b/apps/server/src/preview/ServerBrowser.ts
-@@ -3715,7 +3715,9 @@ const make = Effect.gen(function* () {
+@@ -3937,7 +3937,9 @@ const make = Effect.gen(function* () {
      (yield* PreviewBrowserHost.sandboxBlocked)
    ) {
      yield* Effect.logWarning(
@@ -91,10 +91,10 @@ index 6071e09b9d..1e88addc9b 100644
    }
  
 diff --git a/apps/server/src/preview/ServerBrowserStream.test.ts b/apps/server/src/preview/ServerBrowserStream.test.ts
-index d49724c978..6acf988d0c 100644
+index edefc076ce..931ade5318 100644
 --- a/apps/server/src/preview/ServerBrowserStream.test.ts
 +++ b/apps/server/src/preview/ServerBrowserStream.test.ts
-@@ -399,6 +399,17 @@ it.effect("passes uploaded files to the page's open picker and needs operate sco
+@@ -475,6 +475,17 @@ it.effect("passes uploaded files to the page's open picker and needs operate sco
  const decodeHostSetup = Schema.decodeUnknownEffect(Schema.fromJsonString(PreviewStreamHostSetup));
  
  it.effect.each([
@@ -112,29 +112,33 @@ index d49724c978..6acf988d0c 100644
    {
      error: new PreviewBrowserHost.PreviewBrowserSandboxError({
        setupCommand: "sudo t3 browser setup",
-@@ -412,7 +423,7 @@ it.effect.each([
-     }),
+@@ -497,7 +508,7 @@ it.effect.each([
      need: "libraries",
+     command: "sudo npx t3 browser setup",
    },
--])("tells viewers the command that sets up the host ($need)", ({ error, need }) =>
-+])("reports host setup with a command only when one is available ($need)", ({ error, need }) =>
+-])("tells viewers the command that sets up the host ($need)", ({ error, need, command }) =>
++])("tells viewers how to set up the host ($need)", ({ error, need, command }) =>
    Effect.gen(function* () {
      const browser = ServerBrowser.ServerBrowser.of({
        clearProfile: () => Effect.void,
-@@ -452,7 +463,7 @@ it.effect.each([
+@@ -539,10 +550,10 @@ it.effect.each([
      expect(code).toBe(PREVIEW_STREAM_HOST_SETUP_CLOSE_CODE);
      expect(yield* decodeHostSetup(reason)).toEqual({
        need,
--      command: "sudo t3 browser setup",
-+      command: error.setupCommand ?? "",
+-      command: command ?? "sudo t3 browser setup",
++      command: command ?? error.setupCommand ?? "",
      });
+     expect(messages.map((message) => JSON.parse(message))).toEqual([
+-      { type: "hostSetup", need, command: error.setupCommand },
++      { type: "hostSetup", need, command: error.setupCommand ?? "" },
+     ]);
    }),
  );
 diff --git a/apps/server/src/preview/ServerBrowserStream.ts b/apps/server/src/preview/ServerBrowserStream.ts
-index 3c01396070..4993213eb3 100644
+index 30341d1829..401a105634 100644
 --- a/apps/server/src/preview/ServerBrowserStream.ts
 +++ b/apps/server/src/preview/ServerBrowserStream.ts
-@@ -229,9 +229,9 @@ const makeHandler = Effect.fnUntraced(function* (browser: ServerBrowser.ServerBr
+@@ -254,9 +254,9 @@ const makeHandler = Effect.fnUntraced(function* (browser: ServerBrowser.ServerBr
  
  const hostSetup = (cause: unknown): PreviewStreamHostSetup | undefined =>
    isSandboxError(cause)
@@ -147,10 +151,10 @@ index 3c01396070..4993213eb3 100644
  const isSandboxError = Schema.is(PreviewBrowserHost.PreviewBrowserSandboxError);
  const isLibrariesError = Schema.is(PreviewBrowserHost.PreviewBrowserLibrariesError);
 diff --git a/apps/web/src/browser/ServerBrowserSurface.tsx b/apps/web/src/browser/ServerBrowserSurface.tsx
-index 3fcf52ebe8..d634e2a040 100644
+index da33c35708..06894eb361 100644
 --- a/apps/web/src/browser/ServerBrowserSurface.tsx
 +++ b/apps/web/src/browser/ServerBrowserSurface.tsx
-@@ -984,7 +984,9 @@ export function ServerBrowserSurface(props: {
+@@ -1029,7 +1029,9 @@ export function ServerBrowserSurface(props: {
            <p role="alert" className="max-w-sm text-sm text-muted-foreground">
              {previewStreamHostSetupMessage(hostSetup, resolve)}
            </p>
@@ -162,13 +166,13 @@ index 3fcf52ebe8..d634e2a040 100644
              <T>Try again</T>
            </Button>
 diff --git a/packages/client-runtime/src/preview/serverBrowserStream.ts b/packages/client-runtime/src/preview/serverBrowserStream.ts
-index 5c9aaceef0..d1ba26aa08 100644
+index 44eb520cfe..a732e80a40 100644
 --- a/packages/client-runtime/src/preview/serverBrowserStream.ts
 +++ b/packages/client-runtime/src/preview/serverBrowserStream.ts
-@@ -523,8 +523,21 @@ const decodeHostSetup = (reason: string): PreviewStreamHostSetup => {
+@@ -534,8 +534,21 @@ const decodeHostSetup = (reason: string): PreviewStreamHostSetup => {
  export const previewStreamHostSetupMessage = (
    setup: PreviewStreamHostSetup,
-   resolve: MFunctionType = mFallback,
+   resolve: M = mFallback,
 -) =>
 -  setup.need === "sandbox"
 +) => {
@@ -189,17 +193,17 @@ index 5c9aaceef0..d1ba26aa08 100644
      ? resolve(
          msg(
            "This server's host blocks the sandbox its browser runs in. Run this once on the host, then try again:",
-@@ -535,3 +548,4 @@ export const previewStreamHostSetupMessage = (
+@@ -546,3 +559,4 @@ export const previewStreamHostSetupMessage = (
            "This server's host is missing libraries its browser needs. Run this once on the host, then try again:",
          ),
        );
 +};
 diff --git a/packages/contracts/src/preview.ts b/packages/contracts/src/preview.ts
-index 9216899834..fd930b1fe7 100644
+index 4d8c199e8e..af63c567c1 100644
 --- a/packages/contracts/src/preview.ts
 +++ b/packages/contracts/src/preview.ts
-@@ -143,6 +143,7 @@ export type PreviewRuntime = typeof PreviewRuntime.Type;
- /** JSON reason for preview stream close code 4503; must fit the 123-byte close-reason limit. */
+@@ -166,6 +166,7 @@ export type PreviewRuntime = typeof PreviewRuntime.Type;
+ /** Sent as a `hostSetup` message, then as the JSON reason for close code 4503 (shortened to fit 123 bytes). */
  export const PreviewStreamHostSetup = Schema.Struct({
    need: Schema.Literals(["sandbox", "libraries"]),
 +  /** Empty when host setup must be done manually. */

@@ -108,7 +108,9 @@ and check each of these.
   package should be, such as installing onto the host, setting up host
   software or self-updating. Judge each by what it does for users and what it
   does to the host, not by how upstream exposes it. Recommend keeping, adapting
-  or hiding it.
+  or hiding it. Before flagging one, check whether upstream already switches it
+  off under Flatpak (search its files for `FLATPAK_ID`), and flag only the
+  paths that actually run in the Flatpak.
 - **Build requirements.** Compare upstream's toolchain needs, such as Node,
   pnpm and Electron, with the manifest's SDK extensions and build commands.
 
