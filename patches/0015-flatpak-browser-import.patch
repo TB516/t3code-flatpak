@@ -1,16 +1,20 @@
 diff --git a/apps/desktop/src/preview/BrowserImport/Sources.test.ts b/apps/desktop/src/preview/BrowserImport/Sources.test.ts
-index 54518f637c..1a6d0040b3 100644
+index b3d4367643..12b81e87d4 100644
 --- a/apps/desktop/src/preview/BrowserImport/Sources.test.ts
 +++ b/apps/desktop/src/preview/BrowserImport/Sources.test.ts
-@@ -205,6 +205,7 @@ describe("isSourceInstalled", () => {
-     ["chrome", "google-chrome", "relative-config"],
-     ["chrome", "google-chrome", "relocated"],
-     ["chrome", "google-chrome", "chrome-override"],
+@@ -72,7 +72,10 @@ const writeFirefoxCookieDatabase = (
+   });
+ 
+ describe("isSourceInstalled", () => {
+-  it.effect.each([["chrome", "google-chrome", undefined]] as const)(
++  it.effect.each([
++    ["chrome", "google-chrome", undefined],
 +    ["chrome", "google-chrome", "flatpak"],
-     ["chromium", "chromium", "relocated"],
-     ["chromium", "chromium", "chrome-override"],
-   ] as const)(
-@@ -218,7 +219,9 @@ describe("isSourceInstalled", () => {
++  ] as ReadonlyArray<readonly [string, string, string | undefined]>)(
+     "discovers Linux %s profiles in %s with config home %s",
+     ([sourceId, directory, configHome]) =>
+       run(
+@@ -83,7 +86,9 @@ describe("isSourceInstalled", () => {
            const xdgConfigHome =
              configHome === "relocated" || configHome === "chrome-override"
                ? path.join(home, "config")
@@ -21,7 +25,7 @@ index 54518f637c..1a6d0040b3 100644
            const chromeConfigHome =
              configHome === "chrome-override" ? path.join(home, "chrome-config") : undefined;
            const context = yield* sourcePathContext.pipe(
-@@ -226,6 +229,7 @@ describe("isSourceInstalled", () => {
+@@ -91,6 +96,7 @@ describe("isSourceInstalled", () => {
                HOME: home,
                XDG_CONFIG_HOME: xdgConfigHome,
                CHROME_CONFIG_HOME: chromeConfigHome,
@@ -30,7 +34,7 @@ index 54518f637c..1a6d0040b3 100644
              Effect.provideService(HostProcess.Platform, "linux"),
            );
 diff --git a/apps/desktop/src/preview/BrowserImport/Sources.ts b/apps/desktop/src/preview/BrowserImport/Sources.ts
-index b8fc14f578..ec49c5edba 100644
+index a80cc7be7f..9ec2b8c096 100644
 --- a/apps/desktop/src/preview/BrowserImport/Sources.ts
 +++ b/apps/desktop/src/preview/BrowserImport/Sources.ts
 @@ -10,6 +10,8 @@ import * as Stream from "effect/Stream";

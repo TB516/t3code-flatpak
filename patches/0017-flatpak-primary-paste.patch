@@ -1,8 +1,8 @@
 diff --git a/apps/desktop/src/app/DesktopPrimaryPaste.test.ts b/apps/desktop/src/app/DesktopPrimaryPaste.test.ts
-index 07ef1b8dad..1fb9bde434 100644
+index 45c48fb038..8f558c887b 100644
 --- a/apps/desktop/src/app/DesktopPrimaryPaste.test.ts
 +++ b/apps/desktop/src/app/DesktopPrimaryPaste.test.ts
-@@ -46,10 +46,11 @@ const notFound = PlatformError.systemError({
+@@ -45,10 +45,11 @@ const notFound = PlatformError.systemError({
  const read = (
    spawner: ChildProcessSpawner.ChildProcessSpawner["Service"],
    desktop = "ubuntu:GNOME",
@@ -15,7 +15,7 @@ index 07ef1b8dad..1fb9bde434 100644
    );
  
  describe("readGtkPrimaryPasteEnabled", () => {
-@@ -85,6 +86,22 @@ describe("readGtkPrimaryPasteEnabled", () => {
+@@ -61,6 +62,22 @@ describe("readGtkPrimaryPasteEnabled", () => {
      }),
    );
  
