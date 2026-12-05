@@ -1,8 +1,8 @@
 diff --git a/apps/desktop/src/ipc/DesktopIpcHandlers.ts b/apps/desktop/src/ipc/DesktopIpcHandlers.ts
-index 1827e3a3d7..98729ca764 100644
+index b9e642b115..78cfc3dd3a 100644
 --- a/apps/desktop/src/ipc/DesktopIpcHandlers.ts
 +++ b/apps/desktop/src/ipc/DesktopIpcHandlers.ts
-@@ -95,6 +95,12 @@ import {
+@@ -96,6 +96,12 @@ import {
    addCliCommandToPath,
  } from "./methods/cliCommand.ts";
  
@@ -15,7 +15,7 @@ index 1827e3a3d7..98729ca764 100644
  export const installDesktopIpcHandlers = Effect.fn("desktop.ipc.installHandlers")(function* () {
    const ipc = yield* DesktopIpc.DesktopIpc;
    yield* installNotificationBadge();
-@@ -104,6 +110,9 @@ export const installDesktopIpcHandlers = Effect.fn("desktop.ipc.installHandlers"
+@@ -105,6 +111,9 @@ export const installDesktopIpcHandlers = Effect.fn("desktop.ipc.installHandlers"
    yield* ipc.handle(AppActivationIpc.complete);
    yield* ipc.handle(WebLinksIpc.setReady);
  
@@ -26,10 +26,10 @@ index 1827e3a3d7..98729ca764 100644
    yield* ipc.handle(completeLegacyLocalStorage);
    yield* ipc.handleSync(getAppBranding);
 diff --git a/apps/desktop/src/ipc/channels.ts b/apps/desktop/src/ipc/channels.ts
-index 3495b359a1..53121e8ec2 100644
+index 93a9088ef5..858da8ef04 100644
 --- a/apps/desktop/src/ipc/channels.ts
 +++ b/apps/desktop/src/ipc/channels.ts
-@@ -154,5 +154,8 @@ export const TAKE_LEGACY_LOCAL_STORAGE_CHANNEL = "desktop:take-legacy-local-stor
+@@ -156,5 +156,8 @@ export const TAKE_LEGACY_LOCAL_STORAGE_CHANNEL = "desktop:take-legacy-local-stor
  export const COMPLETE_LEGACY_LOCAL_STORAGE_CHANNEL = "desktop:complete-legacy-local-storage";
  
  export const RESTART_AUDIO_SERVICE_CHANNEL = "desktop:restart-audio-service";
@@ -99,10 +99,10 @@ index 0000000000..277e1908ca
 +  }),
 +});
 diff --git a/apps/desktop/src/preload.ts b/apps/desktop/src/preload.ts
-index 2586d30773..9809c70f34 100644
+index 75d6e819dc..7d339faa83 100644
 --- a/apps/desktop/src/preload.ts
 +++ b/apps/desktop/src/preload.ts
-@@ -346,6 +346,14 @@ contextBridge.exposeInMainWorld("desktopBridge", {
+@@ -351,6 +351,14 @@ contextBridge.exposeInMainWorld("desktopBridge", {
    downloadUpdate: () => ipcRenderer.invoke(IpcChannels.UPDATE_DOWNLOAD_CHANNEL),
    installUpdate: (expectedVersion) =>
      ipcRenderer.invoke(IpcChannels.UPDATE_INSTALL_CHANNEL, expectedVersion),
@@ -118,7 +118,7 @@ index 2586d30773..9809c70f34 100644
      getState: () => ipcRenderer.invoke(IpcChannels.CLI_COMMAND_GET_STATE_CHANNEL),
      install: () => ipcRenderer.invoke(IpcChannels.CLI_COMMAND_INSTALL_CHANNEL),
 diff --git a/apps/web/src/components/settings/DatabaseStorageNotice.tsx b/apps/web/src/components/settings/DatabaseStorageNotice.tsx
-index b4458c389d..bab711b45a 100644
+index 8f7d1aec8a..acb77fd751 100644
 --- a/apps/web/src/components/settings/DatabaseStorageNotice.tsx
 +++ b/apps/web/src/components/settings/DatabaseStorageNotice.tsx
 @@ -12,7 +12,7 @@ import {
@@ -151,22 +151,20 @@ index b4458c389d..bab711b45a 100644
    const visible = recommendations
      .filter((recommendation) => !dismissed.includes(recommendation.environmentId))
      .map((recommendation) => ({
-@@ -76,19 +83,27 @@ export function DatabaseStorageNotice({
+@@ -76,17 +83,25 @@ export function DatabaseStorageNotice({
          recommendation.status.canReclaim === true &&
          permissions[environmentIds.indexOf(recommendation.environmentId)] === true,
      }));
 -  if (visible.length === 0) return null;
 +  if (visible.length === 0 && legacyDatabaseBytes === null) return null;
    return (
-     <SettingsSection id="storage-database" title={gt("Database")}>
+     <SettingsSection id="storage-database" title={gt`Database`}>
 -      <SettingsRow
--        title={gt("Reclaim freed database space")}
+-        title={gt`Reclaim freed database space`}
 -        description={
 -          visible.every((recommendation) => recommendation.reclaimable)
--            ? gt("These databases still hold space freed by history cleanup.")
--            : gt(
--                "These databases still hold space freed by history cleanup. Run the command on each machine to reclaim it. It restarts the background service. Quit the desktop app first if it hosts the environment.",
--              )
+-            ? gt`These databases still hold space freed by history cleanup.`
+-            : gt`These databases still hold space freed by history cleanup. Run the command on each machine to reclaim it. It restarts the background service. Quit the desktop app first if it hosts the environment.`
 -        }
 -      />
 +      {legacyDatabase && legacyDatabaseBytes !== null && (
@@ -177,20 +175,18 @@ index b4458c389d..bab711b45a 100644
 +      )}
 +      {visible.length > 0 && (
 +        <SettingsRow
-+          title={gt("Reclaim freed database space")}
++          title={gt`Reclaim freed database space`}
 +          description={
 +            visible.every((recommendation) => recommendation.reclaimable)
-+              ? gt("These databases still hold space freed by history cleanup.")
-+              : gt(
-+                  "These databases still hold space freed by history cleanup. Run the command on each machine to reclaim it. It restarts the background service. Quit the desktop app first if it hosts the environment.",
-+                )
++              ? gt`These databases still hold space freed by history cleanup.`
++              : gt`These databases still hold space freed by history cleanup. Run the command on each machine to reclaim it. It restarts the background service. Quit the desktop app first if it hosts the environment.`
 +          }
 +        />
 +      )}
        {visible.map(({ environmentId, status, label, reclaimable }) => {
          const dismiss = (
            <Button
-@@ -229,3 +244,72 @@ function ReclaimRow({
+@@ -222,3 +237,72 @@ function ReclaimRow({
      />
    );
  }
@@ -214,8 +210,8 @@ index b4458c389d..bab711b45a 100644
 +    } catch (error) {
 +      toastManager.add({
 +        type: "error",
-+        title: gt("Could not delete the old database"),
-+        description: error instanceof Error ? error.message : gt("An error occurred."),
++        title: gt`Could not delete the old database`,
++        description: error instanceof Error ? error.message : gt`An error occurred.`,
 +      });
 +    } finally {
 +      setRemoving(false);
@@ -223,8 +219,8 @@ index b4458c389d..bab711b45a 100644
 +  };
 +  return (
 +    <SettingsRow
-+      title={gt("Database from before 0.1.0")}
-+      description={gt("{amount} kept for rolling back to versions before 0.1.0.", { amount })}
++      title={gt`Database from before 0.1.0`}
++      description={gt`${{ amount }} kept for rolling back to versions before 0.1.0.`}
 +      control={
 +        <>
 +          <Button
@@ -233,7 +229,7 @@ index b4458c389d..bab711b45a 100644
 +            disabled={removing}
 +            onClick={() => setConfirming(true)}
 +          >
-+            {removing ? gt("Deleting…") : gt("Delete old database")}
++            {removing ? gt`Deleting…` : gt`Delete old database`}
 +          </Button>
 +          <AlertDialog open={confirming} onOpenChange={setConfirming}>
 +            <AlertDialogPopup>
@@ -264,10 +260,10 @@ index b4458c389d..bab711b45a 100644
 +  );
 +}
 diff --git a/packages/contracts/src/ipc.ts b/packages/contracts/src/ipc.ts
-index adbb28bbf1..f781bde425 100644
+index ed91db385f..06de8bd74b 100644
 --- a/packages/contracts/src/ipc.ts
 +++ b/packages/contracts/src/ipc.ts
-@@ -1231,6 +1231,12 @@ export interface DesktopBridge {
+@@ -1246,6 +1246,12 @@ export interface DesktopBridge {
    /** With a version, installs only that downloaded build. */
    installUpdate: (expectedVersion?: string) => Promise<DesktopUpdateActionResult>;
    onUpdateState: (listener: (state: DesktopUpdateState) => void) => () => void;

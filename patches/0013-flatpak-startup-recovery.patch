@@ -1,5 +1,5 @@
 diff --git a/apps/desktop/src/app/DesktopStartupRecovery.ts b/apps/desktop/src/app/DesktopStartupRecovery.ts
-index 768fe2ee3d..039619f8b9 100644
+index cfd2be6ecd..42900de2b6 100644
 --- a/apps/desktop/src/app/DesktopStartupRecovery.ts
 +++ b/apps/desktop/src/app/DesktopStartupRecovery.ts
 @@ -19,6 +19,7 @@ import type { BackendStartupFailure } from "../backend/DesktopBackendManager.ts"
@@ -10,7 +10,7 @@ index 768fe2ee3d..039619f8b9 100644
  
  const RELEASES_URL = "https://github.com/pingdotgg/t3code/releases";
  const LAST_STARTED_VERSION_FILE = "desktop-last-started-version";
-@@ -80,7 +81,30 @@ const escapeHtml = (value: string) =>
+@@ -80,7 +81,27 @@ const escapeHtml = (value: string) =>
  const actionLink = (action: StartupRecoveryAction, label: string, primary = false) =>
    `<a class="button${primary ? " primary" : ""}" href="${ACTION_ORIGIN}/${action}">${escapeHtml(label)}</a>`;
  
@@ -23,10 +23,7 @@ index 768fe2ee3d..039619f8b9 100644
 +  if (flatpakId !== null && offer._tag === "Reinstall") {
 +    return {
 +      text: m(
-+        msg(
-+          "Version {version} started correctly on this computer. To go back to it, find its commit by date, then install that commit:",
-+        ),
-+        { version: offer.version },
++        msg`Version ${{ version: offer.version }} started correctly on this computer. To go back to it, find its commit by date, then install that commit:`,
 +      ),
 +      action: "",
 +      commands: `flatpak remote-info --log t3code ${flatpakId}\nflatpak update --commit=<commit> ${flatpakId}`,
@@ -42,7 +39,7 @@ index 768fe2ee3d..039619f8b9 100644
    switch (offer._tag) {
      case "Checking":
        return { text: m(msg("Checking for a newer version…")), action: "" };
-@@ -146,8 +170,9 @@ function buildStartupRecoveryHtml(input: {
+@@ -130,8 +151,9 @@ function buildStartupRecoveryHtml(input: {
    readonly failure: BackendStartupFailure;
    readonly offer: StartupRecoveryOffer;
    readonly logDir: string;
@@ -53,7 +50,7 @@ index 768fe2ee3d..039619f8b9 100644
    const output = input.failure.output.trim();
    const title = escapeHtml(m(msg("T3 Code could not start")));
    return `<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><title>${title}</title><style>
-@@ -160,10 +185,12 @@ h1{font-size:18px;margin:0}p{margin:0}.muted{color:var(--muted)}
+@@ -144,10 +166,12 @@ h1{font-size:18px;margin:0}p{margin:0}.muted{color:var(--muted)}
  .button{color:var(--fg);text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:6px 12px}
  .button.primary{background:var(--fg);color:var(--bg);border-color:var(--fg)}
  pre{flex:1;min-height:60px;margin:0;overflow:auto;background:var(--code);border:1px solid var(--line);border-radius:6px;padding:10px;font:11px/1.4 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
@@ -63,10 +60,10 @@ index 768fe2ee3d..039619f8b9 100644
  <p>${escapeHtml(input.failure.reason)}</p>
  <p>${escapeHtml(offer.text)}</p>
 +${offer.commands === undefined ? "" : `<pre class="commands">${escapeHtml(offer.commands)}</pre>`}
- <div class="actions">${offer.action}${actionLink("copy", m(msg("Copy details")))}${actionLink("quit", m(msg("Quit", { $context: "button, quits the app" })))}</div>
+ <div class="actions">${offer.action}${actionLink("copy", m(msg("Copy details")))}${actionLink("quit", m(msg({ context: "button, quits the app" })`Quit`))}</div>
  <pre>${escapeHtml(output.length > 0 ? output : m(msg("The server wrote no output.")))}</pre>
- <p class="muted">${escapeHtml(m(msg("Version {version}. T3 Code tries again in the background. Logs: {logDir}"), { version: input.appVersion, logDir: input.logDir }))}</p>
-@@ -192,6 +219,7 @@ export const listen: Effect.Effect<
+ <p class="muted">${escapeHtml(m(msg`Version ${{ version: input.appVersion }}. T3 Code tries again in the background. Logs: ${{ logDir: input.logDir }}`))}</p>
+@@ -176,6 +200,7 @@ export const listen: Effect.Effect<
    const electronTheme = yield* ElectronTheme.ElectronTheme;
    const electronWindow = yield* ElectronWindow.ElectronWindow;
    const fileSystem = yield* FileSystem.FileSystem;
@@ -74,7 +71,7 @@ index 768fe2ee3d..039619f8b9 100644
    const runFork = Effect.runForkWith(yield* Effect.context<never>());
  
    const lastStartedVersionPath = environment.path.join(
-@@ -231,6 +259,7 @@ export const listen: Effect.Effect<
+@@ -215,6 +240,7 @@ export const listen: Effect.Effect<
        failure: failure.value,
        offer: yield* offer,
        logDir: environment.logDir,

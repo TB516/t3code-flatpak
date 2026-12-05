@@ -1,8 +1,8 @@
 diff --git a/apps/server/src/cloud/selfUpdate.test.ts b/apps/server/src/cloud/selfUpdate.test.ts
-index 73a7fea4ae..fc10ff6baa 100644
+index 4d082f4adf..e942493adc 100644
 --- a/apps/server/src/cloud/selfUpdate.test.ts
 +++ b/apps/server/src/cloud/selfUpdate.test.ts
-@@ -240,6 +240,28 @@ it.layer(NodeServices.layer)("server self update", (it) => {
+@@ -238,6 +238,28 @@ it.layer(NodeServices.layer)("server self update", (it) => {
      }),
    );
  
@@ -28,9 +28,9 @@ index 73a7fea4ae..fc10ff6baa 100644
 +    }).pipe(Effect.scoped),
 +  );
 +
-   // regression: #5181 make remote updates rollback-safe
-   it.effect("rejects invalid versions and desktop-managed servers before staging", () =>
+   it.effect("refuses every update when the managed policy turns updates off", () =>
      Effect.gen(function* () {
+       const policy: ManagedPolicyDocument = {
 diff --git a/apps/server/src/cloud/selfUpdate.ts b/apps/server/src/cloud/selfUpdate.ts
 index 1d1263b2eb..250162f761 100644
 --- a/apps/server/src/cloud/selfUpdate.ts
