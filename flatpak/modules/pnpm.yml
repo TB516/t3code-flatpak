@@ -10,9 +10,9 @@ build-commands:
   - ln -s ../lib/pnpm/pnpm /app/bin/pnpm
 sources:
   - type: archive
-    url: https://registry.npmjs.org/pnpm/-/pnpm-12.14.0.tgz
-    sha256: ea206e35474bf87be9564a85ca70ed1c8ebdc45da55aafb0a3bf09d1ba69b179
+    url: https://registry.npmjs.org/pnpm/-/pnpm-12.26.0.tgz
+    sha256: 4eff4ee4b144497f0df99d822e7aa0d3a546fd5880bad155a87365bc7617ed64
   - type: archive
-    url: https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-12.14.0.tgz
-    sha256: 1de98ed2e9621113b0887b06322b461efb9df73d913fc1d151039b10b7117a41
+    url: https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-12.26.0.tgz
+    sha256: 672f6842cc67f2141b1d452f456d8dcb262d091e4671afaa3c612667806e54ce
     dest: exe
