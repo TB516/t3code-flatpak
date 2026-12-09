@@ -1,8 +1,8 @@
 diff --git a/apps/desktop/src/ipc/DesktopIpcHandlers.ts b/apps/desktop/src/ipc/DesktopIpcHandlers.ts
-index b9e642b115..78cfc3dd3a 100644
+index f2049d1356..004e07cf85 100644
 --- a/apps/desktop/src/ipc/DesktopIpcHandlers.ts
 +++ b/apps/desktop/src/ipc/DesktopIpcHandlers.ts
-@@ -96,6 +96,12 @@ import {
+@@ -97,6 +97,12 @@ import {
    addCliCommandToPath,
  } from "./methods/cliCommand.ts";
  
@@ -15,7 +15,7 @@ index b9e642b115..78cfc3dd3a 100644
  export const installDesktopIpcHandlers = Effect.fn("desktop.ipc.installHandlers")(function* () {
    const ipc = yield* DesktopIpc.DesktopIpc;
    yield* installNotificationBadge();
-@@ -105,6 +111,9 @@ export const installDesktopIpcHandlers = Effect.fn("desktop.ipc.installHandlers"
+@@ -106,6 +112,9 @@ export const installDesktopIpcHandlers = Effect.fn("desktop.ipc.installHandlers"
    yield* ipc.handle(AppActivationIpc.complete);
    yield* ipc.handle(WebLinksIpc.setReady);
  
@@ -26,10 +26,10 @@ index b9e642b115..78cfc3dd3a 100644
    yield* ipc.handle(completeLegacyLocalStorage);
    yield* ipc.handleSync(getAppBranding);
 diff --git a/apps/desktop/src/ipc/channels.ts b/apps/desktop/src/ipc/channels.ts
-index 93a9088ef5..858da8ef04 100644
+index 4b7714dfbd..641b51ea7d 100644
 --- a/apps/desktop/src/ipc/channels.ts
 +++ b/apps/desktop/src/ipc/channels.ts
-@@ -156,5 +156,8 @@ export const TAKE_LEGACY_LOCAL_STORAGE_CHANNEL = "desktop:take-legacy-local-stor
+@@ -157,5 +157,8 @@ export const TAKE_LEGACY_LOCAL_STORAGE_CHANNEL = "desktop:take-legacy-local-stor
  export const COMPLETE_LEGACY_LOCAL_STORAGE_CHANNEL = "desktop:complete-legacy-local-storage";
  
  export const RESTART_AUDIO_SERVICE_CHANNEL = "desktop:restart-audio-service";
@@ -99,10 +99,10 @@ index 0000000000..277e1908ca
 +  }),
 +});
 diff --git a/apps/desktop/src/preload.ts b/apps/desktop/src/preload.ts
-index 75d6e819dc..7d339faa83 100644
+index bae0fd4593..2992c0278e 100644
 --- a/apps/desktop/src/preload.ts
 +++ b/apps/desktop/src/preload.ts
-@@ -351,6 +351,14 @@ contextBridge.exposeInMainWorld("desktopBridge", {
+@@ -361,6 +361,14 @@ contextBridge.exposeInMainWorld("desktopBridge", {
    downloadUpdate: () => ipcRenderer.invoke(IpcChannels.UPDATE_DOWNLOAD_CHANNEL),
    installUpdate: (expectedVersion) =>
      ipcRenderer.invoke(IpcChannels.UPDATE_INSTALL_CHANNEL, expectedVersion),
@@ -260,10 +260,10 @@ index 8f7d1aec8a..acb77fd751 100644
 +  );
 +}
 diff --git a/packages/contracts/src/ipc.ts b/packages/contracts/src/ipc.ts
-index ed91db385f..06de8bd74b 100644
+index ea99e7f1d0..2bc4876496 100644
 --- a/packages/contracts/src/ipc.ts
 +++ b/packages/contracts/src/ipc.ts
-@@ -1246,6 +1246,12 @@ export interface DesktopBridge {
+@@ -1248,6 +1248,12 @@ export interface DesktopBridge {
    /** With a version, installs only that downloaded build. */
    installUpdate: (expectedVersion?: string) => Promise<DesktopUpdateActionResult>;
    onUpdateState: (listener: (state: DesktopUpdateState) => void) => () => void;

@@ -1,8 +1,8 @@
 diff --git a/scripts/build-desktop-artifact.ts b/scripts/build-desktop-artifact.ts
-index a8ddf5bf4e..4c8bb5e9d7 100644
+index be76b1fab3..bd1c32dc87 100644
 --- a/scripts/build-desktop-artifact.ts
 +++ b/scripts/build-desktop-artifact.ts
-@@ -2968,6 +2968,9 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
+@@ -2972,6 +2972,9 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
    if (platform === "linux") {
      // Pin the static AppImage runtime so hosts with only FUSE 3 do not need libfuse2.
      buildConfig.toolsets = { appimage: "1.0.3" };

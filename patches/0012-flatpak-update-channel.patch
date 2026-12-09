@@ -29,7 +29,7 @@ index 8380eeae0c..d916b1ac9a 100644
          return yield* new DesktopUpdateChannelManagedError({
            channel: nextChannel,
 diff --git a/apps/web/src/components/settings/SettingsPanels.tsx b/apps/web/src/components/settings/SettingsPanels.tsx
-index 1adb27a621..e2c307b109 100644
+index 36fa88a046..e405ac5bd0 100644
 --- a/apps/web/src/components/settings/SettingsPanels.tsx
 +++ b/apps/web/src/components/settings/SettingsPanels.tsx
 @@ -413,6 +413,8 @@ function AboutVersionSection() {

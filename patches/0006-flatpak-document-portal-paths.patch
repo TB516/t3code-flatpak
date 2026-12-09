@@ -253,10 +253,10 @@ index 69d4f70c15..34ba9342ed 100644
                    Effect.annotateLogs({ channel }),
                    Effect.withSpan("desktop.ipc.invokeSync"),
 diff --git a/apps/desktop/src/ipc/DesktopIpcHandlers.ts b/apps/desktop/src/ipc/DesktopIpcHandlers.ts
-index 0326af51db..b9e642b115 100644
+index 5f663aa8cc..f2049d1356 100644
 --- a/apps/desktop/src/ipc/DesktopIpcHandlers.ts
 +++ b/apps/desktop/src/ipc/DesktopIpcHandlers.ts
-@@ -61,6 +61,7 @@ import {
+@@ -62,6 +62,7 @@ import {
    pickFolder,
    toLocalBackendPath,
    pickProjectFavicon,
@@ -264,7 +264,7 @@ index 0326af51db..b9e642b115 100644
    pickThemeFiles,
    setTheme,
    syncHtmlFullscreen,
-@@ -112,6 +113,7 @@ export const installDesktopIpcHandlers = Effect.fn("desktop.ipc.installHandlers"
+@@ -113,6 +114,7 @@ export const installDesktopIpcHandlers = Effect.fn("desktop.ipc.installHandlers"
    yield* ipc.handleSync(getSystemLocale);
    yield* ipc.handleSync(getPreferredSystemLanguages);
    yield* ipc.handleSync(getPrimaryPasteEnabled);
@@ -273,7 +273,7 @@ index 0326af51db..b9e642b115 100644
    yield* ipc.handleSync(getLocalEnvironmentBootstraps);
    yield* ipc.handleSync(getLocalEnvironmentEnabled);
 diff --git a/apps/desktop/src/ipc/channels.ts b/apps/desktop/src/ipc/channels.ts
-index c2e053b972..93a9088ef5 100644
+index 2b72d1a80f..4b7714dfbd 100644
 --- a/apps/desktop/src/ipc/channels.ts
 +++ b/apps/desktop/src/ipc/channels.ts
 @@ -2,6 +2,7 @@ export const PICK_FOLDER_CHANNEL = "desktop:pick-folder";
@@ -285,7 +285,7 @@ index c2e053b972..93a9088ef5 100644
  export const SET_THEME_CHANNEL = "desktop:set-theme";
  export const CONTEXT_MENU_CHANNEL = "desktop:context-menu";
 diff --git a/apps/desktop/src/ipc/methods/window.ts b/apps/desktop/src/ipc/methods/window.ts
-index d386ef0aeb..54578b73df 100644
+index 3229d7222c..3cbb0e8bb4 100644
 --- a/apps/desktop/src/ipc/methods/window.ts
 +++ b/apps/desktop/src/ipc/methods/window.ts
 @@ -363,10 +363,26 @@ export const pickProjectFavicon = DesktopIpc.makeIpcMethod({
@@ -317,10 +317,10 @@ index d386ef0aeb..54578b73df 100644
    channel: IpcChannels.SET_THEME_CHANNEL,
    payload: DesktopThemeSchema,
 diff --git a/apps/desktop/src/preload.ts b/apps/desktop/src/preload.ts
-index 7f21dfbce0..75d6e819dc 100644
+index 6e15870381..bae0fd4593 100644
 --- a/apps/desktop/src/preload.ts
 +++ b/apps/desktop/src/preload.ts
-@@ -117,7 +117,13 @@ contextBridge.exposeInMainWorld("desktopBridge", {
+@@ -120,7 +120,13 @@ contextBridge.exposeInMainWorld("desktopBridge", {
      const enabled = ipcRenderer.sendSync(IpcChannels.GET_RELAY_TELEMETRY_ENABLED_CHANNEL);
      return enabled === null ? null : enabled === true;
    },
