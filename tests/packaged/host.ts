@@ -99,7 +99,7 @@ export function configureDesktop() {
   fs.writeFileSync(path.join(home, ".ssh/config"), "Host ci-box\n  HostName 10.9.8.7\n  User ci\n");
 }
 
-/** A git project outside every filesystem permission the sandbox has. */
+/** A git project outside the home folder, for the host server to work in. */
 export function createHostRepo() {
   fs.mkdirSync(hostRepo, { recursive: true });
   run("git", "-C", hostRepo, "init", "-q", "-b", "main");

@@ -33,10 +33,11 @@ config applies to the app as well as its server.
 T3 Code's settings, history, and cache stay in
 `~/.var/app/com.t3tools.t3code/`.
 
+The app has access to your files, the same as an editor installed without
+Flatpak. Files you pick or drop and custom frontend build folders work at their
+usual paths.
+
 Remote environments use the host's OpenSSH client, configuration, and agent.
-The Flatpak can read `~/.ssh/config`, `~/.ssh/config.d`, and
-`~/.ssh/known_hosts` to populate its connection list, while private keys stay
-outside the sandbox.
 
 Preview tab downloads save to your Downloads folder. Preview pages that ask
 for your camera go through your desktop's camera permission prompt, which needs

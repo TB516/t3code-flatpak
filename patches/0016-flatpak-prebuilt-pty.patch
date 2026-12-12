@@ -1,14 +1,16 @@
 diff --git a/scripts/build-desktop-artifact.ts b/scripts/build-desktop-artifact.ts
-index be76b1fab3..bd1c32dc87 100644
+index cc556e77b6..f51bd0c1aa 100644
 --- a/scripts/build-desktop-artifact.ts
 +++ b/scripts/build-desktop-artifact.ts
-@@ -2972,6 +2972,9 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
+@@ -2995,6 +2995,11 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
    if (platform === "linux") {
      // Pin the static AppImage runtime so hosts with only FUSE 3 do not need libfuse2.
      buildConfig.toolsets = { appimage: "1.0.3" };
 +    // The Flatpak's host server loads node-pty, so its SDK-built glibc needs must not leak in.
 +    // node-pty's own N-API prebuild targets glibc 2.28 and loads under Electron.
-+    if (process.env.FLATPAK_ID) buildConfig.npmRebuild = false;
++    if (Option.isSome(yield* Config.String("FLATPAK_ID").pipe(Config.option))) {
++      buildConfig.npmRebuild = false;
++    }
      const path = yield* Path.Path;
      const repoRoot = yield* RepoRoot;
      buildConfig.afterPack = path.join(repoRoot, "scripts/linux-after-pack.ts");

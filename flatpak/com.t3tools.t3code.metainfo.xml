@@ -19,9 +19,17 @@
   <launchable type="desktop-id">com.t3tools.t3code.desktop</launchable>
   <url type="homepage">https://t3.codes</url>
   <releases>
+    <release version="0.1.16" date="2026-12-12">
+      <url type="details">https://github.com/pingdotgg/t3code/releases/tag/v0.1.16</url>
+      <description>
+        <p>Update to T3 Code 0.1.16.</p>
+        <p>The app now has access to your files, like an editor installed
+        without Flatpak, so custom frontend build folders work.</p>
+      </description>
+    </release>
     <release version="0.1.15" date="2026-12-08">
       <url type="details">https://github.com/pingdotgg/t3code/releases/tag/v0.1.15</url>
-      <description></description>
+      <description/>
     </release>
     <release version="0.1.14" date="2026-12-05">
       <url type="details">https://github.com/pingdotgg/t3code/releases/tag/v0.1.14</url>
