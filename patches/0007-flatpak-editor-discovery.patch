@@ -1,8 +1,8 @@
 diff --git a/apps/server/src/process/externalLauncher.test.ts b/apps/server/src/process/externalLauncher.test.ts
-index 23edf490da..94c5d44202 100644
+index 58926cd05b..ec46113da9 100644
 --- a/apps/server/src/process/externalLauncher.test.ts
 +++ b/apps/server/src/process/externalLauncher.test.ts
-@@ -559,6 +559,55 @@ it.live.skipIf(!windowsHost)("opens Windows folders through the default shell ha
+@@ -623,6 +623,55 @@ it.live.skipIf(!windowsHost)("opens Windows folders through the default shell ha
    }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
  );
  
@@ -59,10 +59,10 @@ index 23edf490da..94c5d44202 100644
    "reveals a WSL file in Windows File Explorer through its UNC path",
    () =>
 diff --git a/apps/server/src/process/externalLauncher.ts b/apps/server/src/process/externalLauncher.ts
-index 5de0705fe0..0fba17522e 100644
+index bc39d8c9e3..467d11e7ea 100644
 --- a/apps/server/src/process/externalLauncher.ts
 +++ b/apps/server/src/process/externalLauncher.ts
-@@ -126,6 +126,67 @@ const CommandLookupEnvConfig = Config.all({
+@@ -129,6 +129,67 @@ const CommandLookupEnvConfig = Config.all({
  const readBrowserLaunchEnv = BrowserLaunchEnvConfig.pipe(Effect.orElseSucceed(() => ({})));
  const readCommandLookupEnv = CommandLookupEnvConfig.pipe(Effect.orElseSucceed(() => ({})));
  
@@ -130,7 +130,7 @@ index 5de0705fe0..0fba17522e 100644
  function parseTargetPathAndPosition(target: string): Option.Option<TargetPathAndPosition> {
    const match = TARGET_WITH_POSITION_PATTERN.exec(target);
    if (!match?.[1] || !match[2]) {
-@@ -474,6 +535,7 @@ const buildAvailableEditors = Effect.fn("externalLauncher.buildAvailableEditors"
+@@ -477,6 +538,7 @@ const buildAvailableEditors = Effect.fn("externalLauncher.buildAvailableEditors"
    FileSystem.FileSystem | Path.Path | ChildProcessSpawner.ChildProcessSpawner
  > {
    const available: EditorId[] = [];
@@ -138,7 +138,7 @@ index 5de0705fe0..0fba17522e 100644
  
    for (const editor of EDITORS) {
      if (editor.commands === null) {
-@@ -484,7 +546,7 @@ const buildAvailableEditors = Effect.fn("externalLauncher.buildAvailableEditors"
+@@ -487,7 +549,7 @@ const buildAvailableEditors = Effect.fn("externalLauncher.buildAvailableEditors"
      }
  
      const command = yield* resolveEditorCommand(editor, env);
@@ -147,7 +147,7 @@ index 5de0705fe0..0fba17522e 100644
        available.push(editor.id);
      }
    }
-@@ -571,7 +633,18 @@ const resolveEditorLaunch = Effect.fn("resolveEditorLaunch")(function* (
+@@ -574,7 +636,18 @@ const resolveEditorLaunch = Effect.fn("resolveEditorLaunch")(function* (
    }
  
    if (editorDef.commands) {

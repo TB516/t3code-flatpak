@@ -47,7 +47,6 @@ test-commands:
     env -u FLATPAK_ID
     pnpm --filter @t3tools/desktop exec vp test run
     --exclude src/wsl/DesktopWslEnvironment.test.ts
-  - pnpm --filter @t3tools/desktop exec vp run typecheck
   - >-
     pnpm --filter t3 exec vp test run
     src/process/externalLauncher.test.ts
@@ -57,14 +56,13 @@ test-commands:
     src/preview/ServerBrowserStream.test.ts
     src/cli/doctor.test.ts
     src/persistence/DatabaseMaintenance.test.ts
-  - pnpm --filter t3 exec vp run typecheck
-  # Upstream's lint and format rules, on the files the patches change or add.
+  # Upstream's format, lint and type checks, on the desktop and server packages and the files the
+  # patches change or add. Its Effect lint rules only load through effect-tsgo.
   - >-
     git ls-files --modified --others --exclude-standard
     -- '*.ts' '*.tsx' ':!flatpak-output' ':!flatpak-package'
     > patched-files
-  - xargs -r -a patched-files pnpm exec vp lint --report-unused-disable-directives
-  - xargs -r -a patched-files pnpm exec vp fmt --check
+  - xargs -r -a patched-files pnpm exec effect-tsgo vp check apps/desktop apps/server
 sources:
   - type: git
     url: https://github.com/pingdotgg/t3code.git
@@ -83,7 +81,6 @@ sources:
       - ../../patches/0001-flatpak-desktop-integration.patch
       - ../../patches/0002-flatpak-host-backend.patch
       - ../../patches/0003-flatpak-host-environment.patch
-      - ../../patches/0006-flatpak-document-portal-paths.patch
       - ../../patches/0007-flatpak-editor-discovery.patch
       - ../../patches/0008-flatpak-cli-launcher.patch
       - ../../patches/0009-flatpak-server-updates.patch

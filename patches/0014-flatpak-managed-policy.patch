@@ -1,5 +1,5 @@
 diff --git a/packages/shared/src/managedPolicyFile.ts b/packages/shared/src/managedPolicyFile.ts
-index 129cf7bc81..5f0d6b787c 100644
+index 2e0620f79a..7392027e3c 100644
 --- a/packages/shared/src/managedPolicyFile.ts
 +++ b/packages/shared/src/managedPolicyFile.ts
 @@ -42,6 +42,8 @@ export function managedPolicyPath(platform: NodeJS.Platform): string {

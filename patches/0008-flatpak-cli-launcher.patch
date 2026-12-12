@@ -42,7 +42,7 @@ index f7979cce6a..005cb1ba1a 100644
      Effect.gen(function* () {
        const env: NodeJS.ProcessEnv = { PATH: "", SHELL: "/bin/zsh" };
 diff --git a/apps/desktop/src/app/DesktopCliCommand.ts b/apps/desktop/src/app/DesktopCliCommand.ts
-index b2eec08d5a..6ffc08b478 100644
+index 8b0408123d..ad5141ee91 100644
 --- a/apps/desktop/src/app/DesktopCliCommand.ts
 +++ b/apps/desktop/src/app/DesktopCliCommand.ts
 @@ -17,6 +17,7 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";

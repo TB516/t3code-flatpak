@@ -198,7 +198,7 @@ appTest("runs a free agent turn on the host and shows it", async () => {
   await page.getByText("and the tests pass").first().waitFor({ timeout: 90_000 });
 });
 
-appTest("runs terminals and git in a project only the host can see", async () => {
+appTest("runs terminals and git in the project on the host", async () => {
   const terminal = page.locator('[class*="terminal-background"]').first();
   if (!(await terminal.isVisible())) {
     await page.getByRole("button", { name: "Toggle terminal drawer" }).click();

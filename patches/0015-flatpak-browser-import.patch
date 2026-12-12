@@ -1,8 +1,8 @@
 diff --git a/apps/desktop/src/preview/BrowserImport/Sources.test.ts b/apps/desktop/src/preview/BrowserImport/Sources.test.ts
-index b3d4367643..12b81e87d4 100644
+index 398502f59e..b8449b559e 100644
 --- a/apps/desktop/src/preview/BrowserImport/Sources.test.ts
 +++ b/apps/desktop/src/preview/BrowserImport/Sources.test.ts
-@@ -72,7 +72,10 @@ const writeFirefoxCookieDatabase = (
+@@ -71,7 +71,10 @@ const writeFirefoxCookieDatabase = (
    });
  
  describe("isSourceInstalled", () => {
@@ -14,7 +14,7 @@ index b3d4367643..12b81e87d4 100644
      "discovers Linux %s profiles in %s with config home %s",
      ([sourceId, directory, configHome]) =>
        run(
-@@ -83,7 +86,9 @@ describe("isSourceInstalled", () => {
+@@ -82,7 +85,9 @@ describe("isSourceInstalled", () => {
            const xdgConfigHome =
              configHome === "relocated" || configHome === "chrome-override"
                ? path.join(home, "config")
@@ -25,7 +25,7 @@ index b3d4367643..12b81e87d4 100644
            const chromeConfigHome =
              configHome === "chrome-override" ? path.join(home, "chrome-config") : undefined;
            const context = yield* sourcePathContext.pipe(
-@@ -91,6 +96,7 @@ describe("isSourceInstalled", () => {
+@@ -90,6 +95,7 @@ describe("isSourceInstalled", () => {
                HOME: home,
                XDG_CONFIG_HOME: xdgConfigHome,
                CHROME_CONFIG_HOME: chromeConfigHome,

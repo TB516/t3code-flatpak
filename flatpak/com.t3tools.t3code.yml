@@ -24,28 +24,15 @@ finish-args:
   # Chromium stores secrets in KWallet on KDE.
   - --talk-name=org.kde.kwalletd5
   - --talk-name=org.kde.kwalletd6
-  # Preview tab downloads otherwise land in the sandbox's temporary home.
-  - --filesystem=xdg-download
-  # The host server hands the sandboxed browser a /tmp path for preview downloads.
+  # The desktop shares host paths with its host server: picked and dropped files, custom frontend
+  # builds, Downloads, SSH config and browser profiles for cookie import.
+  - --filesystem=host
+  # host shares /home but not a home folder elsewhere, such as /root.
+  - --filesystem=home
+  # Not part of host. The host server hands the sandboxed browser a /tmp path for preview downloads.
   - --filesystem=/tmp
   # The desktop reads the host's managed policy at /run/host/etc/t3code/policy.json.
   - --filesystem=host-etc:ro
-  - --filesystem=~/.ssh/config:ro
-  - --filesystem=~/.ssh/config.d:ro
-  - --filesystem=~/.ssh/known_hosts:ro
-  # Read host browser profiles for upstream cookie import.
-  - --filesystem=~/.config/google-chrome:ro
-  - --filesystem=~/.config/chromium:ro
-  - --filesystem=~/.config/microsoft-edge:ro
-  - --filesystem=~/.config/BraveSoftware/Brave-Browser:ro
-  - --filesystem=~/.config/vivaldi:ro
-  - --filesystem=~/.config/opera:ro
-  - --filesystem=~/.config/net.imput.helium:ro
-  - --filesystem=~/.mozilla/firefox:ro
-  - --filesystem=~/snap/firefox/common/.mozilla/firefox:ro
-  - --filesystem=~/.config/zen:ro
-  - --filesystem=~/.zen:ro
-  - --filesystem=~/.var/app/app.zen_browser.zen/zen:ro
 
 modules:
   - modules/imagemagick.yml
