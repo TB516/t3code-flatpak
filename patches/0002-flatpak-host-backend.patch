@@ -1,5 +1,5 @@
 diff --git a/apps/desktop/src/backend/DesktopBackendConfiguration.ts b/apps/desktop/src/backend/DesktopBackendConfiguration.ts
-index a51540afe3..f98f024350 100644
+index 5a63f38fa6..e9dd726f8d 100644
 --- a/apps/desktop/src/backend/DesktopBackendConfiguration.ts
 +++ b/apps/desktop/src/backend/DesktopBackendConfiguration.ts
 @@ -1,5 +1,8 @@
@@ -11,7 +11,7 @@ index a51540afe3..f98f024350 100644
  import { parsePersistedServerObservabilitySettings } from "@t3tools/shared/serverSettings";
  import { currentDesktopBootstrapToken } from "@t3tools/shared/desktopBootstrapToken";
  import {
-@@ -564,7 +567,7 @@ const resolvePrimaryStartConfig = Effect.fn("desktop.backendConfiguration.resolv
+@@ -555,7 +558,7 @@ const resolvePrimaryStartConfig = Effect.fn("desktop.backendConfiguration.resolv
        ...buildObservabilityFragment(input.observabilitySettings),
      };
  
@@ -20,7 +20,7 @@ index a51540afe3..f98f024350 100644
        executablePath: process.execPath,
        // Packaged builds have a separate cache; --require prevents cache settings leaking to provider subprocesses.
        args: [
-@@ -589,6 +592,12 @@ const resolvePrimaryStartConfig = Effect.fn("desktop.backendConfiguration.resolv
+@@ -580,6 +583,12 @@ const resolvePrimaryStartConfig = Effect.fn("desktop.backendConfiguration.resolv
        captureOutput: true,
        preflightFailure: Option.none(),
      } satisfies DesktopBackendManager.DesktopBackendStartConfig;

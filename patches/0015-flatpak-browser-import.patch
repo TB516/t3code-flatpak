@@ -34,10 +34,10 @@ index 398502f59e..b8449b559e 100644
              Effect.provideService(HostProcess.Platform, "linux"),
            );
 diff --git a/apps/desktop/src/preview/BrowserImport/Sources.ts b/apps/desktop/src/preview/BrowserImport/Sources.ts
-index a80cc7be7f..9ec2b8c096 100644
+index 348b8e13ef..efa4c103bd 100644
 --- a/apps/desktop/src/preview/BrowserImport/Sources.ts
 +++ b/apps/desktop/src/preview/BrowserImport/Sources.ts
-@@ -10,6 +10,8 @@ import * as Stream from "effect/Stream";
+@@ -11,6 +11,8 @@ import * as Stream from "effect/Stream";
  import { ChildProcess, ChildProcessSpawner } from "effect/process";
  import * as SqlClient from "effect/sql/SqlClient";
  
@@ -46,7 +46,7 @@ index a80cc7be7f..9ec2b8c096 100644
  export type BrowserImportEngine = "chromium" | "firefox" | "safari";
  
  export interface BrowserImportPathContext {
-@@ -309,7 +311,11 @@ export const sourcePathContext = Effect.gen(function* () {
+@@ -310,7 +312,11 @@ export const sourcePathContext = Effect.gen(function* () {
    const platform = yield* HostProcess.Platform;
    const environment = yield* HostProcess.Environment;
    const home = environment.HOME ?? environment.USERPROFILE ?? "";

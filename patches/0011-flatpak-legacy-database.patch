@@ -26,10 +26,10 @@ index b702470851..2eb3301ff5 100644
    yield* ipc.handle(completeLegacyLocalStorage);
    yield* ipc.handleSync(getAppBranding);
 diff --git a/apps/desktop/src/ipc/channels.ts b/apps/desktop/src/ipc/channels.ts
-index a6834c1861..f47c796377 100644
+index 159cd1af2f..2feb91de47 100644
 --- a/apps/desktop/src/ipc/channels.ts
 +++ b/apps/desktop/src/ipc/channels.ts
-@@ -158,6 +158,9 @@ export const TAKE_LEGACY_LOCAL_STORAGE_CHANNEL = "desktop:take-legacy-local-stor
+@@ -159,6 +159,9 @@ export const TAKE_LEGACY_LOCAL_STORAGE_CHANNEL = "desktop:take-legacy-local-stor
  export const COMPLETE_LEGACY_LOCAL_STORAGE_CHANNEL = "desktop:complete-legacy-local-storage";
  
  export const RESTART_AUDIO_SERVICE_CHANNEL = "desktop:restart-audio-service";
@@ -100,10 +100,10 @@ index 0000000000..277e1908ca
 +  }),
 +});
 diff --git a/apps/desktop/src/preload.ts b/apps/desktop/src/preload.ts
-index 672644af4b..7dba22fac0 100644
+index 8b11918b68..45fbd20e65 100644
 --- a/apps/desktop/src/preload.ts
 +++ b/apps/desktop/src/preload.ts
-@@ -368,6 +368,14 @@ contextBridge.exposeInMainWorld("desktopBridge", {
+@@ -373,6 +373,14 @@ contextBridge.exposeInMainWorld("desktopBridge", {
    downloadUpdate: () => ipcRenderer.invoke(IpcChannels.UPDATE_DOWNLOAD_CHANNEL),
    installUpdate: (expectedVersion) =>
      ipcRenderer.invoke(IpcChannels.UPDATE_INSTALL_CHANNEL, expectedVersion),
@@ -119,13 +119,13 @@ index 672644af4b..7dba22fac0 100644
      getState: () => ipcRenderer.invoke(IpcChannels.CLI_COMMAND_GET_STATE_CHANNEL),
      install: () => ipcRenderer.invoke(IpcChannels.CLI_COMMAND_INSTALL_CHANNEL),
 diff --git a/apps/web/src/components/settings/DatabaseStorageNotice.tsx b/apps/web/src/components/settings/DatabaseStorageNotice.tsx
-index 2355cf795f..d25d6aa2f7 100644
+index cfb04151c9..118680543b 100644
 --- a/apps/web/src/components/settings/DatabaseStorageNotice.tsx
 +++ b/apps/web/src/components/settings/DatabaseStorageNotice.tsx
 @@ -12,7 +12,7 @@ import {
  } from "@t3tools/contracts";
  import * as Schema from "effect/Schema";
- import { msg, T, useGT, Var } from "gt-react";
+ import { useMessages, msg, T, useGT, Var } from "gt-react";
 -import { type ReactNode, useState } from "react";
 +import { type ReactNode, useEffect, useState } from "react";
  
@@ -187,7 +187,7 @@ index 2355cf795f..d25d6aa2f7 100644
        {visible.map(({ environmentId, status, label, reclaimable }) => {
          const dismiss = (
            <Button
-@@ -223,3 +238,72 @@ function ReclaimRow({
+@@ -224,3 +239,72 @@ function ReclaimRow({
      />
    );
  }
@@ -261,10 +261,10 @@ index 2355cf795f..d25d6aa2f7 100644
 +  );
 +}
 diff --git a/packages/contracts/src/ipc.ts b/packages/contracts/src/ipc.ts
-index 8a612b69f7..43b0666349 100644
+index cbb08866d6..a02aa5e19a 100644
 --- a/packages/contracts/src/ipc.ts
 +++ b/packages/contracts/src/ipc.ts
-@@ -1270,6 +1270,12 @@ export interface DesktopBridge {
+@@ -1276,6 +1276,12 @@ export interface DesktopBridge {
    /** With a version, installs only that downloaded build. */
    installUpdate: (expectedVersion?: string) => Promise<DesktopUpdateActionResult>;
    onUpdateState: (listener: (state: DesktopUpdateState) => void) => () => void;
