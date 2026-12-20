@@ -1,5 +1,5 @@
 diff --git a/apps/desktop/src/app/DesktopStartupRecovery.ts b/apps/desktop/src/app/DesktopStartupRecovery.ts
-index cfd2be6ecd..42900de2b6 100644
+index 583012c171..5e402b37b4 100644
 --- a/apps/desktop/src/app/DesktopStartupRecovery.ts
 +++ b/apps/desktop/src/app/DesktopStartupRecovery.ts
 @@ -19,6 +19,7 @@ import type { BackendStartupFailure } from "../backend/DesktopBackendManager.ts"
@@ -9,8 +9,8 @@ index cfd2be6ecd..42900de2b6 100644
 +import { flatpakAppId } from "./Flatpak.ts";
  
  const RELEASES_URL = "https://github.com/pingdotgg/t3code/releases";
- const LAST_STARTED_VERSION_FILE = "desktop-last-started-version";
-@@ -80,7 +81,27 @@ const escapeHtml = (value: string) =>
+ // Buttons are plain links to this host; will-navigate cancels them and runs the action.
+@@ -84,7 +85,18 @@ const escapeHtml = (value: string) =>
  const actionLink = (action: StartupRecoveryAction, label: string, primary = false) =>
    `<a class="button${primary ? " primary" : ""}" href="${ACTION_ORIGIN}/${action}">${escapeHtml(label)}</a>`;
  
@@ -20,15 +20,6 @@ index cfd2be6ecd..42900de2b6 100644
 +  flatpakId: string | null,
 +): { text: string; action: string; commands?: string } {
 +  // Flatpak owns installs, so its users need Flatpak commands instead of GitHub downloads.
-+  if (flatpakId !== null && offer._tag === "Reinstall") {
-+    return {
-+      text: m(
-+        msg`Version ${{ version: offer.version }} started correctly on this computer. To go back to it, find its commit by date, then install that commit:`,
-+      ),
-+      action: "",
-+      commands: `flatpak remote-info --log t3code ${flatpakId}\nflatpak update --commit=<commit> ${flatpakId}`,
-+    };
-+  }
 +  if (flatpakId !== null && offer._tag === "Releases") {
 +    return {
 +      text: m(msg("Update T3 Code from your software store, or run:")),
@@ -39,7 +30,7 @@ index cfd2be6ecd..42900de2b6 100644
    switch (offer._tag) {
      case "Checking":
        return { text: m(msg("Checking for a newer version…")), action: "" };
-@@ -130,8 +151,9 @@ function buildStartupRecoveryHtml(input: {
+@@ -125,8 +137,9 @@ function buildStartupRecoveryHtml(input: {
    readonly failure: BackendStartupFailure;
    readonly offer: StartupRecoveryOffer;
    readonly logDir: string;
@@ -48,9 +39,9 @@ index cfd2be6ecd..42900de2b6 100644
 -  const offer = describeOffer(input.offer);
 +  const offer = describeOffer(input.offer, input.flatpakId);
    const output = input.failure.output.trim();
-   const title = escapeHtml(m(msg("T3 Code could not start")));
-   return `<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><title>${title}</title><style>
-@@ -144,10 +166,12 @@ h1{font-size:18px;margin:0}p{margin:0}.muted{color:var(--muted)}
+   const footer =
+     input.failure.kind === "incompatible-database"
+@@ -145,10 +158,12 @@ h1{font-size:18px;margin:0}p{margin:0}.muted{color:var(--muted)}
  .button{color:var(--fg);text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:6px 12px}
  .button.primary{background:var(--fg);color:var(--bg);border-color:var(--fg)}
  pre{flex:1;min-height:60px;margin:0;overflow:auto;background:var(--code);border:1px solid var(--line);border-radius:6px;padding:10px;font:11px/1.4 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
@@ -62,16 +53,16 @@ index cfd2be6ecd..42900de2b6 100644
 +${offer.commands === undefined ? "" : `<pre class="commands">${escapeHtml(offer.commands)}</pre>`}
  <div class="actions">${offer.action}${actionLink("copy", m(msg("Copy details")))}${actionLink("quit", m(msg({ context: "button, quits the app" })`Quit`))}</div>
  <pre>${escapeHtml(output.length > 0 ? output : m(msg("The server wrote no output.")))}</pre>
- <p class="muted">${escapeHtml(m(msg`Version ${{ version: input.appVersion }}. T3 Code tries again in the background. Logs: ${{ logDir: input.logDir }}`))}</p>
-@@ -176,6 +200,7 @@ export const listen: Effect.Effect<
+ <p class="muted">${escapeHtml(footer)}</p>
+@@ -175,6 +190,7 @@ export const listen: Effect.Effect<
+   const electronShell = yield* ElectronShell.ElectronShell;
    const electronTheme = yield* ElectronTheme.ElectronTheme;
    const electronWindow = yield* ElectronWindow.ElectronWindow;
-   const fileSystem = yield* FileSystem.FileSystem;
 +  const flatpakId = flatpakAppId(process.env, environment.platform);
    const runFork = Effect.runForkWith(yield* Effect.context<never>());
  
-   const lastStartedVersionPath = environment.path.join(
-@@ -215,6 +240,7 @@ export const listen: Effect.Effect<
+   const windowRef = yield* Ref.make(Option.none<Electron.BrowserWindow>());
+@@ -200,6 +216,7 @@ export const listen: Effect.Effect<
        failure: failure.value,
        offer: yield* offer,
        logDir: environment.logDir,

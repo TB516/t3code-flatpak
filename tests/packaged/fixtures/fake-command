@@ -1,8 +1,8 @@
 #!/bin/sh
 # Stands in for host tools the app should reach outside the sandbox. host.ts
-# installs it as claude, codex, tailscale, code and ssh, and as zed in a stand-in
-# Flatpak. The tests read its log (CALL_LOG in app.ts) to see which calls made it
-# to the host.
+# installs it as claude, codex, tailscale, code, xdg-open and ssh, and as zed in
+# a stand-in Flatpak. The tests read its log (CALL_LOG in app.ts) to see which
+# calls made it to the host.
 name=$(basename "$0")
 echo "$name $*" >> /tmp/t3-test-calls.log
 

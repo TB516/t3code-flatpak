@@ -214,6 +214,18 @@ appTest("runs terminals and git in the project on the host", async () => {
   assert.equal(fs.readFileSync(marker, "utf8"), `${hostRepo}\nmain\n`);
 });
 
+appTest("opens pages from terminal commands in the host's browser", async () => {
+  // Terminals get a BROWSER script that runs the bundled server's CLI on the host. With the
+  // default "Open links in" setting, the page goes to the host's xdg-open.
+  const url = "http://127.0.0.1:9/terminal-link";
+  await page.locator('[class*="terminal-background"]').first().click();
+  // The Escape this test starts with reaches the shell and swallows the next key: a space.
+  await page.keyboard.type(` "$BROWSER" ${url}\n`);
+  await waitUntil("the terminal's page on the host", () =>
+    hostCalls().includes(`xdg-open ${url}`),
+  );
+});
+
 appTest("opens the project in editors on the host PATH and installed as Flatpaks", async () => {
   // VS Code is a fake command on the login PATH, and Zed a stand-in Flatpak app.
   await page.getByRole("button", { name: "Toggle thread details panel" }).click();

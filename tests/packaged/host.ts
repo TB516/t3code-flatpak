@@ -52,12 +52,12 @@ function installFakeCommand(target: string) {
 }
 
 /**
- * Host tools the app should only reach outside the sandbox. Agents, Tailscale and VS Code
- * come from the login shell's PATH, and ssh from the host service's default PATH. The login
- * shell also opts out of telemetry, which only it sets.
+ * Host tools the app should only reach outside the sandbox. Agents, Tailscale, VS Code and
+ * xdg-open come from the login shell's PATH, and ssh from the host service's default PATH. The
+ * login shell also opts out of telemetry, which only it sets.
  */
 export function installFakeHostCommands() {
-  for (const name of ["claude", "codex", "tailscale", "code"]) {
+  for (const name of ["claude", "codex", "tailscale", "code", "xdg-open"]) {
     installFakeCommand(path.join(LOGIN_BIN, name));
   }
   installFakeCommand("/usr/local/bin/ssh");

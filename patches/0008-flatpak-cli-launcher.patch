@@ -1,9 +1,9 @@
 diff --git a/apps/desktop/src/app/DesktopCliCommand.test.ts b/apps/desktop/src/app/DesktopCliCommand.test.ts
-index f7979cce6a..005cb1ba1a 100644
+index f3a993bd89..09755ac442 100644
 --- a/apps/desktop/src/app/DesktopCliCommand.test.ts
 +++ b/apps/desktop/src/app/DesktopCliCommand.test.ts
-@@ -108,6 +108,38 @@ const fakePowerShell = (initial: string, inherited: Record<string, string> = {})
- };
+@@ -135,6 +135,38 @@ const fakePowerShell = (initial: string, inherited: Record<string, string> = {})
+ const hasPosixShell = NodeChildProcess.spawnSync("sh", ["-c", "true"]).status === 0;
  
  it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
 +  it.effect("hides Flatpak CLI setup and leaves launchers and host command links untouched", () =>
@@ -42,18 +42,18 @@ index f7979cce6a..005cb1ba1a 100644
      Effect.gen(function* () {
        const env: NodeJS.ProcessEnv = { PATH: "", SHELL: "/bin/zsh" };
 diff --git a/apps/desktop/src/app/DesktopCliCommand.ts b/apps/desktop/src/app/DesktopCliCommand.ts
-index 8b0408123d..ad5141ee91 100644
+index 9402543561..050b153cbd 100644
 --- a/apps/desktop/src/app/DesktopCliCommand.ts
 +++ b/apps/desktop/src/app/DesktopCliCommand.ts
-@@ -17,6 +17,7 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
- 
- import { pathSetup, readUserLoginShell } from "@t3tools/shared/shell";
- 
+@@ -25,6 +25,7 @@ import {
+   parseWslCliCommandReport,
+   type WslCliCommandAction,
+ } from "../wsl/wslCliCommand.ts";
 +import { flatpakAppId } from "./Flatpak.ts";
  import * as DesktopCliShim from "./DesktopCliShim.ts";
  import * as DesktopEnvironment from "./DesktopEnvironment.ts";
  import { makeComponentLogger } from "./DesktopObservability.ts";
-@@ -79,6 +80,24 @@ export class DesktopCliCommand extends Context.Service<
+@@ -263,6 +264,24 @@ export class DesktopCliCommand extends Context.Service<
  
  export const make = Effect.gen(function* () {
    const environment = yield* DesktopEnvironment.DesktopEnvironment;

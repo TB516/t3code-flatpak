@@ -1,5 +1,5 @@
 diff --git a/apps/desktop/src/updates/DesktopUpdates.test.ts b/apps/desktop/src/updates/DesktopUpdates.test.ts
-index cf4046d945..d5d65fe200 100644
+index 74109d18e1..0bad3b0b63 100644
 --- a/apps/desktop/src/updates/DesktopUpdates.test.ts
 +++ b/apps/desktop/src/updates/DesktopUpdates.test.ts
 @@ -50,6 +50,11 @@ describe("DesktopUpdates", () => {
@@ -15,10 +15,10 @@ index cf4046d945..d5d65fe200 100644
        Effect.scoped,
        Effect.provide(harness.layer),
 diff --git a/apps/desktop/src/updates/DesktopUpdates.ts b/apps/desktop/src/updates/DesktopUpdates.ts
-index 614980b9d0..e7ed35bd84 100644
+index 94133a1aff..464be81261 100644
 --- a/apps/desktop/src/updates/DesktopUpdates.ts
 +++ b/apps/desktop/src/updates/DesktopUpdates.ts
-@@ -1509,6 +1509,9 @@ export const make = Effect.gen(function* () {
+@@ -1636,6 +1636,9 @@ export const make = Effect.gen(function* () {
        options?: { readonly minimumVersion?: string | undefined },
      ) {
        yield* Effect.annotateCurrentSpan({ channel: nextChannel });
@@ -29,10 +29,10 @@ index 614980b9d0..e7ed35bd84 100644
          return yield* new DesktopUpdateChannelManagedError({
            channel: nextChannel,
 diff --git a/apps/web/src/components/settings/SettingsPanels.tsx b/apps/web/src/components/settings/SettingsPanels.tsx
-index f6fa738249..3761f117f8 100644
+index 7f736e2696..bdc6c05b3d 100644
 --- a/apps/web/src/components/settings/SettingsPanels.tsx
 +++ b/apps/web/src/components/settings/SettingsPanels.tsx
-@@ -418,6 +418,8 @@ function AboutVersionSection() {
+@@ -392,6 +392,8 @@ function AboutVersionSection() {
                    <T>Review</T>
                  </Button>
                </>
@@ -41,7 +41,7 @@ index f6fa738249..3761f117f8 100644
              ) : (
                gt`Switches this app and every connected machine whose database the target release supports.`
              )
-@@ -426,6 +428,9 @@ function AboutVersionSection() {
+@@ -400,6 +402,9 @@ function AboutVersionSection() {
            control={
              <Select
                value={selectedUpdateChannel}
@@ -51,7 +51,7 @@ index f6fa738249..3761f117f8 100644
                onValueChange={(value) => {
                  if (value !== selectedUpdateChannel) {
                    setSwitchChannel(value as DesktopUpdateChannel);
-@@ -436,7 +441,9 @@ function AboutVersionSection() {
+@@ -410,7 +415,9 @@ function AboutVersionSection() {
                  size="sm"
                  className="w-full sm:w-40"
                  aria-label={gt`Update track`}
