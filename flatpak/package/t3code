@@ -23,24 +23,38 @@ esac
 # The host service activation environment has a deliberately small PATH. Read
 # the user's login environment before Electron opens any protocol descriptors,
 # then pass only PATH back to the host server through flatpak-spawn. The
-# desktop also takes the login shell's telemetry opt-out, as upstream's does.
-# Startup files can print first, so the values are the last two lines.
+# desktop also takes the login shell's telemetry settings, as upstream's does.
+# Startup files can print first, so the values are the last four lines.
 host_env=$(
     /usr/bin/flatpak-spawn --host "${SHELL:-/bin/sh}" -ilc \
-        'printf "%s\n%s" "${T3CODE_TELEMETRY_ENABLED-}" "$PATH"' \
+        'printf "%s\n%s\n%s\n%s" "${T3CODE_TELEMETRY_ENABLED-}" "${T3CODE_TELEMETRY_TIER-}" "${DO_NOT_TRACK-}" "$PATH"' \
         3>&- 4>&- 5>&- 6>&- 7>&- 2>/dev/null || true
 )
 newline='
 '
-host_path=${host_env##*"$newline"}
-host_telemetry=${host_env%"$newline"*}
-host_telemetry=${host_telemetry##*"$newline"}
-if [ -n "$host_telemetry" ] && [ -z "${T3CODE_TELEMETRY_ENABLED-}" ]; then
-    export T3CODE_TELEMETRY_ENABLED="$host_telemetry"
-fi
-if [ -n "$host_path" ]; then
-    export T3CODE_FLATPAK_HOST_PATH="$host_path"
-fi
+case "$host_env" in
+    *"$newline"*"$newline"*"$newline"*)
+        host_path=${host_env##*"$newline"}
+        rest=${host_env%"$newline"*}
+        host_dnt=${rest##*"$newline"}
+        rest=${rest%"$newline"*}
+        host_telemetry_tier=${rest##*"$newline"}
+        rest=${rest%"$newline"*}
+        host_telemetry=${rest##*"$newline"}
+        if [ -n "$host_telemetry" ] && [ -z "${T3CODE_TELEMETRY_ENABLED-}" ]; then
+            export T3CODE_TELEMETRY_ENABLED="$host_telemetry"
+        fi
+        if [ -n "$host_telemetry_tier" ] && [ -z "${T3CODE_TELEMETRY_TIER-}" ]; then
+            export T3CODE_TELEMETRY_TIER="$host_telemetry_tier"
+        fi
+        if [ -n "$host_dnt" ] && [ -z "${DO_NOT_TRACK-}" ]; then
+            export DO_NOT_TRACK="$host_dnt"
+        fi
+        if [ -n "$host_path" ]; then
+            export T3CODE_FLATPAK_HOST_PATH="$host_path"
+        fi
+        ;;
+esac
 
 # The sandbox has no camera devices, so the browser panel asks for the camera
 # through the desktop's camera portal instead.

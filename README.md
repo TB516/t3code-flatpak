@@ -28,8 +28,8 @@ separate app, so it does not move the previous app's settings or history from
 The Electron desktop runs inside Flatpak and starts its matching server on the
 host directly from the installed package, without copying the bundled runtime.
 Agents, terminals, Git, and project processes use the normal host environment.
-Turning telemetry off with `T3CODE_TELEMETRY_ENABLED=false` in your shell
-config applies to the app as well as its server.
+Telemetry settings (`T3CODE_TELEMETRY_ENABLED`, `T3CODE_TELEMETRY_TIER`, and
+`DO_NOT_TRACK`) in your shell config apply to the app as well as its server.
 T3 Code's settings, history, and cache stay in
 `~/.var/app/com.t3tools.t3code/`.
 
@@ -42,9 +42,11 @@ Remote environments use the host's OpenSSH client, configuration, and agent.
 Preview tab downloads save to your Downloads folder. Preview pages that ask
 for your camera go through your desktop's camera permission prompt, which needs
 PipeWire and a desktop portal with camera support. On KDE, T3 Code can store
-its secrets in KWallet. With Network access on, Settings shows the host's
-Tailscale HTTPS address. A managed policy at `/etc/t3code/policy.json` applies
-to both the app and its host server.
+its secrets in KWallet. Keep running in tray uses the desktop's system tray
+(`StatusNotifierWatcher`), and low-power mode detection reads the host's power
+profile. With Network access on, Settings shows the host's Tailscale HTTPS
+address. A managed policy at `/etc/t3code/policy.json` applies to both the app
+and its host server.
 
 For local builds, see [Building](docs/building.md). Maintainers can find update
 and release instructions in [Publishing](docs/publishing.md).

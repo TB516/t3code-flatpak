@@ -1,8 +1,8 @@
 diff --git a/packages/shared/src/managedPolicyFile.ts b/packages/shared/src/managedPolicyFile.ts
-index 2e0620f79a..7392027e3c 100644
+index 984f861c16..f164262abe 100644
 --- a/packages/shared/src/managedPolicyFile.ts
 +++ b/packages/shared/src/managedPolicyFile.ts
-@@ -42,6 +42,8 @@ export function managedPolicyPath(platform: NodeJS.Platform): string {
+@@ -52,6 +52,8 @@ export function managedPolicyPath(platform: NodeJS.Platform): string {
        // %ProgramFiles%, which a user can point somewhere they write.
        return "C:\\Program Files\\T3Code\\policy.json";
      default:

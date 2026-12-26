@@ -11,7 +11,7 @@ index 1d285baaa0..8ecc4b55cf 100644
    devServerUrl: Config.URL("VITE_DEV_SERVER_URL").pipe(Config.option),
    /** Development only: its own profile, so side-by-side dev windows don't share one or its lock. */
 diff --git a/apps/desktop/src/app/DesktopEarlyElectronStartup.ts b/apps/desktop/src/app/DesktopEarlyElectronStartup.ts
-index 33977d9aa5..b3cecb4f93 100644
+index d81ef2eb19..2d0f5eddba 100644
 --- a/apps/desktop/src/app/DesktopEarlyElectronStartup.ts
 +++ b/apps/desktop/src/app/DesktopEarlyElectronStartup.ts
 @@ -1,3 +1,5 @@
@@ -20,7 +20,7 @@ index 33977d9aa5..b3cecb4f93 100644
  import { fromLenientJson } from "@t3tools/shared/schemaJson";
  import * as Option from "effect/Option";
  import * as Schema from "effect/Schema";
-@@ -153,9 +155,10 @@ export function resolveEarlyLinuxElectronOptions(
+@@ -157,9 +159,10 @@ export function resolveEarlyLinuxElectronOptions(
  ): EarlyLinuxElectronOptions {
    const preference = resolveEarlyLinuxPasswordStorePreference(input);
    const isDevelopment = isDevelopmentEnvironment(input.env);
@@ -55,7 +55,7 @@ index 200745f111..b0f21ccc7d 100644
      Effect.gen(function* () {
        const environment = yield* makeEnvironment({
 diff --git a/apps/desktop/src/app/DesktopEnvironment.ts b/apps/desktop/src/app/DesktopEnvironment.ts
-index abe35a2491..37621a1fe0 100644
+index 97b8ff4e3b..da4eb3c005 100644
 --- a/apps/desktop/src/app/DesktopEnvironment.ts
 +++ b/apps/desktop/src/app/DesktopEnvironment.ts
 @@ -171,10 +171,14 @@ const make = Effect.fn("desktop.environment.make")(function* (
@@ -86,7 +86,7 @@ index abe35a2491..37621a1fe0 100644
      desktopLauncherPath: config.desktopLauncherPath,
      appImagePath: config.appImagePath,
 diff --git a/apps/desktop/src/app/DesktopLinuxUrlHandler.test.ts b/apps/desktop/src/app/DesktopLinuxUrlHandler.test.ts
-index 45e851eea9..f97ab6bc19 100644
+index 3a524b9a0f..9e6f077dea 100644
 --- a/apps/desktop/src/app/DesktopLinuxUrlHandler.test.ts
 +++ b/apps/desktop/src/app/DesktopLinuxUrlHandler.test.ts
 @@ -1,4 +1,4 @@
@@ -95,7 +95,7 @@ index 45e851eea9..f97ab6bc19 100644
  import * as Deferred from "effect/Deferred";
  import * as Effect from "effect/Effect";
  import * as FileSystem from "effect/FileSystem";
-@@ -200,6 +200,15 @@ const emptyRecording = (): RecordedRegistration => ({
+@@ -206,6 +206,15 @@ const emptyRecording = (): RecordedRegistration => ({
  });
  
  describe("DesktopLinuxUrlHandler", () => {
@@ -112,7 +112,7 @@ index 45e851eea9..f97ab6bc19 100644
      { from: "T3-Code-0.1.8-x86_64.AppImage", to: "T3-Code-x86_64.AppImage", restored: true },
      { from: "T3-Code-x86_64.AppImage", to: "T3-Code-x86_64.AppImage", restored: false },
 diff --git a/apps/desktop/src/app/DesktopLinuxUrlHandler.ts b/apps/desktop/src/app/DesktopLinuxUrlHandler.ts
-index cccb8bd5bc..0ecf141849 100644
+index 416366a737..c74febe040 100644
 --- a/apps/desktop/src/app/DesktopLinuxUrlHandler.ts
 +++ b/apps/desktop/src/app/DesktopLinuxUrlHandler.ts
 @@ -9,6 +9,7 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
@@ -123,7 +123,7 @@ index cccb8bd5bc..0ecf141849 100644
  import * as DesktopEnvironment from "./DesktopEnvironment.ts";
  import { makeComponentLogger } from "./DesktopObservability.ts";
  
-@@ -390,7 +391,10 @@ export const make = Effect.gen(function* () {
+@@ -423,7 +424,10 @@ export const make = Effect.gen(function* () {
    );
  
    const register = Effect.gen(function* () {
@@ -136,10 +136,10 @@ index cccb8bd5bc..0ecf141849 100644
      }
      yield* writeDesktopEntry;
 diff --git a/apps/desktop/src/app/DesktopPreReadyPlatform.test.ts b/apps/desktop/src/app/DesktopPreReadyPlatform.test.ts
-index 67787f88a6..2c81c6d83d 100644
+index 648282e90d..8ca8bd936e 100644
 --- a/apps/desktop/src/app/DesktopPreReadyPlatform.test.ts
 +++ b/apps/desktop/src/app/DesktopPreReadyPlatform.test.ts
-@@ -64,6 +64,24 @@ import * as DesktopConfig from "./DesktopConfig.ts";
+@@ -68,6 +68,24 @@ import * as DesktopConfig from "./DesktopConfig.ts";
  import * as DesktopPreReadyPlatform from "./DesktopPreReadyPlatform.ts";
  
  describe("DesktopPreReadyPlatform", () => {
@@ -165,10 +165,10 @@ index 67787f88a6..2c81c6d83d 100644
      appendSwitchMock.mockReset();
      getSwitchValueMock.mockReset();
 diff --git a/apps/desktop/src/app/DesktopPreReadyPlatform.ts b/apps/desktop/src/app/DesktopPreReadyPlatform.ts
-index 9e5bdec696..d444d3f352 100644
+index c5618f580f..7c8851d86b 100644
 --- a/apps/desktop/src/app/DesktopPreReadyPlatform.ts
 +++ b/apps/desktop/src/app/DesktopPreReadyPlatform.ts
-@@ -64,6 +64,7 @@ const LinuxDesktopEntryConfig = Config.all({
+@@ -102,6 +102,7 @@ const LinuxDesktopEntryConfig = Config.all({
    appImagePath: trimmedString("APPIMAGE"),
    // electron-updater sets this on the AppImage it relaunches after installing an update.
    relaunchedByUpdater: trimmedString("APPIMAGE_SILENT_INSTALL"),
@@ -176,7 +176,7 @@ index 9e5bdec696..d444d3f352 100644
  });
  
  /** @public */
-@@ -93,93 +94,98 @@ export const make = Effect.gen(function* () {
+@@ -132,106 +133,111 @@ export const make = Effect.gen(function* () {
        });
        // The portal also requires a valid desktop entry. An AppImage update may
        // have removed the executable referenced by the previous launch's entry.
@@ -320,8 +320,46 @@ index 9e5bdec696..d444d3f352 100644
 +              );
 +            }
 +            execTarget = handlerPath;
++          } else if (
++            Option.isNone(linuxDesktopEntryConfig.launcherPath) &&
++            needsExecQuoting(process.execPath)
++          ) {
++            // Registration creates the link after startup; a second instance must not undo its entry.
++            const linkPath = executableLinkPath(
++              applicationsDir,
++              linux.linuxDesktopEntryName,
++              NodePath.posix.join,
++            );
++            try {
++              if (NodeFS.readlinkSync(linkPath) === process.execPath) execTarget = linkPath;
++            } catch {}
            }
 -          execTarget = handlerPath;
+-        } else if (
+-          Option.isNone(linuxDesktopEntryConfig.launcherPath) &&
+-          needsExecQuoting(process.execPath)
+-        ) {
+-          // Registration creates the link after startup; a second instance must not undo its entry.
+-          const linkPath = executableLinkPath(
+-            applicationsDir,
+-            linux.linuxDesktopEntryName,
+-            NodePath.posix.join,
++          NodeFS.writeFileSync(
++            desktopEntryPath,
++            renderUrlHandlerDesktopEntry({
++              displayName: resolveDesktopAppBranding({
++                isDevelopment: linux.isDevelopment,
++                appVersion: Electron.app.getVersion(),
++              }).displayName,
++              execTarget,
++              scheme: ElectronProtocol.getDesktopScheme(linux.isDevelopment),
++              ...(iconPath === undefined ? {} : { iconPath }),
++            }),
++            "utf8",
+           );
+-          try {
+-            if (NodeFS.readlinkSync(linkPath) === process.execPath) execTarget = linkPath;
+-          } catch {}
 -        }
 -        NodeFS.writeFileSync(
 -          desktopEntryPath,
@@ -337,19 +375,6 @@ index 9e5bdec696..d444d3f352 100644
 -          "utf8",
 -        );
 -      } catch {}
-+          NodeFS.writeFileSync(
-+            desktopEntryPath,
-+            renderUrlHandlerDesktopEntry({
-+              displayName: resolveDesktopAppBranding({
-+                isDevelopment: linux.isDevelopment,
-+                appVersion: Electron.app.getVersion(),
-+              }).displayName,
-+              execTarget,
-+              scheme: ElectronProtocol.getDesktopScheme(linux.isDevelopment),
-+              ...(iconPath === undefined ? {} : { iconPath }),
-+            }),
-+            "utf8",
-+          );
 +        } catch {}
 +      }
        // Chromium caches portal identity; set it before any asynchronous initialization.

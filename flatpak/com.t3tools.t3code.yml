@@ -24,6 +24,11 @@ finish-args:
   # Chromium stores secrets in KWallet on KDE.
   - --talk-name=org.kde.kwalletd5
   - --talk-name=org.kde.kwalletd6
+  # Keep running in tray registers a StatusNotifierItem with the desktop tray.
+  - --talk-name=org.kde.StatusNotifierWatcher
+  # Pause on host low power reads the active power profile from the system bus.
+  - --system-talk-name=org.freedesktop.UPower.PowerProfiles
+  - --system-talk-name=net.hadess.PowerProfiles
   # The desktop shares host paths with its host server: picked and dropped files, custom frontend
   # builds, Downloads, SSH config and browser profiles for cookie import.
   - --filesystem=host
