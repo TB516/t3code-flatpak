@@ -1,8 +1,8 @@
 diff --git a/apps/desktop/src/ipc/DesktopIpcHandlers.ts b/apps/desktop/src/ipc/DesktopIpcHandlers.ts
-index b702470851..2eb3301ff5 100644
+index dc80c7f95a..ca1cb5be38 100644
 --- a/apps/desktop/src/ipc/DesktopIpcHandlers.ts
 +++ b/apps/desktop/src/ipc/DesktopIpcHandlers.ts
-@@ -101,6 +101,12 @@ import {
+@@ -104,6 +104,12 @@ import {
    addCliCommandToPath,
  } from "./methods/cliCommand.ts";
  
@@ -15,7 +15,7 @@ index b702470851..2eb3301ff5 100644
  export const installDesktopIpcHandlers = Effect.fn("desktop.ipc.installHandlers")(function* () {
    const ipc = yield* DesktopIpc.DesktopIpc;
    yield* installNotificationBadge();
-@@ -110,6 +116,9 @@ export const installDesktopIpcHandlers = Effect.fn("desktop.ipc.installHandlers"
+@@ -113,6 +119,9 @@ export const installDesktopIpcHandlers = Effect.fn("desktop.ipc.installHandlers"
    yield* ipc.handle(AppActivationIpc.complete);
    yield* ipc.handle(WebLinksIpc.setReady);
  
@@ -26,11 +26,11 @@ index b702470851..2eb3301ff5 100644
    yield* ipc.handle(completeLegacyLocalStorage);
    yield* ipc.handleSync(getAppBranding);
 diff --git a/apps/desktop/src/ipc/channels.ts b/apps/desktop/src/ipc/channels.ts
-index 159cd1af2f..2feb91de47 100644
+index c8efd61641..2c21377df9 100644
 --- a/apps/desktop/src/ipc/channels.ts
 +++ b/apps/desktop/src/ipc/channels.ts
-@@ -159,6 +159,9 @@ export const TAKE_LEGACY_LOCAL_STORAGE_CHANNEL = "desktop:take-legacy-local-stor
- export const COMPLETE_LEGACY_LOCAL_STORAGE_CHANNEL = "desktop:complete-legacy-local-storage";
+@@ -164,6 +164,9 @@ export const COMPLETE_LEGACY_LOCAL_STORAGE_CHANNEL = "desktop:complete-legacy-lo
+ export const FLUSH_LOCAL_STORAGE_CHANNEL = "desktop:flush-local-storage";
  
  export const RESTART_AUDIO_SERVICE_CHANNEL = "desktop:restart-audio-service";
 +export const LEGACY_DATABASE_SUPPORTED_CHANNEL = "desktop:legacy-database-supported";
@@ -100,10 +100,10 @@ index 0000000000..277e1908ca
 +  }),
 +});
 diff --git a/apps/desktop/src/preload.ts b/apps/desktop/src/preload.ts
-index 8b11918b68..45fbd20e65 100644
+index 81262526b5..26fd26312a 100644
 --- a/apps/desktop/src/preload.ts
 +++ b/apps/desktop/src/preload.ts
-@@ -373,6 +373,14 @@ contextBridge.exposeInMainWorld("desktopBridge", {
+@@ -388,6 +388,14 @@ contextBridge.exposeInMainWorld("desktopBridge", {
    downloadUpdate: () => ipcRenderer.invoke(IpcChannels.UPDATE_DOWNLOAD_CHANNEL),
    installUpdate: (expectedVersion) =>
      ipcRenderer.invoke(IpcChannels.UPDATE_INSTALL_CHANNEL, expectedVersion),
@@ -119,53 +119,46 @@ index 8b11918b68..45fbd20e65 100644
      getState: () => ipcRenderer.invoke(IpcChannels.CLI_COMMAND_GET_STATE_CHANNEL),
      install: () => ipcRenderer.invoke(IpcChannels.CLI_COMMAND_INSTALL_CHANNEL),
 diff --git a/apps/web/src/components/settings/DatabaseStorageNotice.tsx b/apps/web/src/components/settings/DatabaseStorageNotice.tsx
-index cfb04151c9..118680543b 100644
+index 3c06218753..eb816ee20b 100644
 --- a/apps/web/src/components/settings/DatabaseStorageNotice.tsx
 +++ b/apps/web/src/components/settings/DatabaseStorageNotice.tsx
-@@ -12,7 +12,7 @@ import {
- } from "@t3tools/contracts";
- import * as Schema from "effect/Schema";
+@@ -8,7 +8,7 @@ import {
+ import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+ import { databaseReclaimMinutes, type DatabaseStorageStatus } from "@t3tools/contracts/settings";
  import { useMessages, msg, T, useGT, Var } from "gt-react";
--import { type ReactNode, useState } from "react";
-+import { type ReactNode, useEffect, useState } from "react";
+-import { useState } from "react";
++import { useEffect, useState } from "react";
  
  import { useCopyToClipboard } from "../../hooks/useCopyToClipboard";
- import { useLocalStorage } from "../../hooks/useLocalStorage";
-@@ -40,6 +40,7 @@ const reclaimPermissionsAtom = environmentAtomList(
- );
+ import { formatFixed } from "../../lib/formatBytes";
+@@ -28,6 +28,7 @@ import { toastManager } from "../ui/toast";
+ import { SettingsRow, SettingsSection } from "./settingsLayout";
  
  const formatGiB = (bytes: number) => `${formatFixed(bytes / 1024 ** 3, 1)} GiB`;
 +const formatMiB = (bytes: number) => `${formatFixed(bytes / 1024 ** 2, 0)} MiB`;
  
  /** Offers to reclaim the space on every machine whose database still holds at least 1 GiB of freed pages. */
  export function DatabaseStorageNotice({
-@@ -65,6 +66,12 @@ export function DatabaseStorageNotice({
+@@ -48,17 +49,31 @@ export function DatabaseStorageNotice({
        failureMessage: msg("Failed to copy command to the clipboard."),
      },
    });
+-  if (recommendations.length === 0) return null;
 +  const legacyDatabase = window.desktopBridge?.legacyDatabase;
 +  const [legacyDatabaseBytes, setLegacyDatabaseBytes] = useState<number | null>(null);
 +  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- reads a file size from the desktop app.
 +  useEffect(() => {
 +    void legacyDatabase?.bytes().then(setLegacyDatabaseBytes);
 +  }, [legacyDatabase]);
-   const visible = recommendations
-     .filter((recommendation) => !dismissed.includes(recommendation.environmentId))
-     .map((recommendation) => ({
-@@ -77,17 +84,25 @@ export function DatabaseStorageNotice({
-         recommendation.status.canReclaim === true &&
-         permissions[environmentIds.indexOf(recommendation.environmentId)] === true,
-     }));
--  if (visible.length === 0) return null;
-+  if (visible.length === 0 && legacyDatabaseBytes === null) return null;
++  if (recommendations.length === 0 && legacyDatabaseBytes === null) return null;
    return (
      <SettingsSection id="storage-database" title={gt`Database`}>
 -      <SettingsRow
 -        title={gt`Reclaim freed database space`}
 -        description={
--          visible.every((recommendation) => recommendation.reclaimable)
+-          recommendations.every((recommendation) => recommendation.reclaimable)
 -            ? gt`These databases still hold space freed by history cleanup.`
--            : gt`These databases still hold space freed by history cleanup. Run the command on each machine to reclaim it. It restarts the background service. Quit the desktop app first if it hosts the environment.`
+-            : gt`These databases still hold space freed by history cleanup. If a machine shows a command, run it there. It restarts the background service. Quit the desktop app first if it hosts the environment.`
 -        }
 -      />
 +      {legacyDatabase && legacyDatabaseBytes !== null && (
@@ -174,20 +167,20 @@ index cfb04151c9..118680543b 100644
 +          remove={() => legacyDatabase.remove().then(() => setLegacyDatabaseBytes(null))}
 +        />
 +      )}
-+      {visible.length > 0 && (
++      {recommendations.length > 0 && (
 +        <SettingsRow
 +          title={gt`Reclaim freed database space`}
 +          description={
-+            visible.every((recommendation) => recommendation.reclaimable)
++            recommendations.every((recommendation) => recommendation.reclaimable)
 +              ? gt`These databases still hold space freed by history cleanup.`
-+              : gt`These databases still hold space freed by history cleanup. Run the command on each machine to reclaim it. It restarts the background service. Quit the desktop app first if it hosts the environment.`
++              : gt`These databases still hold space freed by history cleanup. If a machine shows a command, run it there. It restarts the background service. Quit the desktop app first if it hosts the environment.`
 +          }
 +        />
 +      )}
-       {visible.map(({ environmentId, status, label, reclaimable }) => {
-         const dismiss = (
-           <Button
-@@ -224,3 +239,72 @@ function ReclaimRow({
+       {recommendations.map(({ environmentId, status, reclaimable }) => {
+         const label =
+           environments.find((environment) => environment.environmentId === environmentId)?.label ??
+@@ -184,3 +199,72 @@ function ReclaimRow({
      />
    );
  }
@@ -261,10 +254,10 @@ index cfb04151c9..118680543b 100644
 +  );
 +}
 diff --git a/packages/contracts/src/ipc.ts b/packages/contracts/src/ipc.ts
-index cbb08866d6..a02aa5e19a 100644
+index ec3ae049d7..7db98b9239 100644
 --- a/packages/contracts/src/ipc.ts
 +++ b/packages/contracts/src/ipc.ts
-@@ -1276,6 +1276,12 @@ export interface DesktopBridge {
+@@ -1306,6 +1306,12 @@ export interface DesktopBridge {
    /** With a version, installs only that downloaded build. */
    installUpdate: (expectedVersion?: string) => Promise<DesktopUpdateActionResult>;
    onUpdateState: (listener: (state: DesktopUpdateState) => void) => () => void;

@@ -21,7 +21,13 @@
   <releases>
     <release version="0.1.18" date="2026-12-26">
       <url type="details">https://github.com/pingdotgg/t3code/releases/tag/v0.1.18</url>
-      <description></description>
+      <description>
+        <p>Update to T3 Code 0.1.18.</p>
+        <p>Keep running in tray can now register with your desktop's system
+        tray, and low-power mode detection reads the host's power profile.
+        Shell telemetry settings (T3CODE_TELEMETRY_TIER and DO_NOT_TRACK) now
+        apply to the app as well as its server.</p>
+      </description>
     </release>
     <release version="0.1.17" date="2026-12-19">
       <url type="details">https://github.com/pingdotgg/t3code/releases/tag/v0.1.17</url>

@@ -1,8 +1,8 @@
 diff --git a/apps/server/src/cloud/selfUpdate.test.ts b/apps/server/src/cloud/selfUpdate.test.ts
-index 9ed32c4f04..e67a00d662 100644
+index a2d7c31da6..ec385196e7 100644
 --- a/apps/server/src/cloud/selfUpdate.test.ts
 +++ b/apps/server/src/cloud/selfUpdate.test.ts
-@@ -238,6 +238,28 @@ it.layer(NodeServices.layer)("server self update", (it) => {
+@@ -259,6 +259,28 @@ it.layer(NodeServices.layer)("server self update", (it) => {
      }),
    );
  
@@ -32,18 +32,18 @@ index 9ed32c4f04..e67a00d662 100644
      Effect.gen(function* () {
        const policy: ManagedPolicyDocument = {
 diff --git a/apps/server/src/cloud/selfUpdate.ts b/apps/server/src/cloud/selfUpdate.ts
-index 701fb7684a..2eb0713a41 100644
+index 3fc0080ca3..80fcab897f 100644
 --- a/apps/server/src/cloud/selfUpdate.ts
 +++ b/apps/server/src/cloud/selfUpdate.ts
-@@ -161,6 +161,7 @@ export const make = Effect.fn("cloud.server_self_update.make")(function* () {
-     mirror?.feedUrl ??
+@@ -168,6 +168,7 @@ export const make = Effect.fn("cloud.server_self_update.make")(function* () {
      Option.getOrUndefined(yield* Config.String(CLI_RELEASE_BASE_URL_ENV).pipe(Config.option));
+   const secrets = yield* ServerSecretStore.ServerSecretStore;
    const installing = yield* Ref.make(false);
 +  const flatpakManaged = Boolean((yield* HostProcess.Environment).T3CODE_FLATPAK_SERVER);
  
    yield* pruneRuntimes({ baseDir: serverConfig.baseDir, managed: launcher.managed }).pipe(
      Effect.forkScoped,
-@@ -184,6 +185,11 @@ export const make = Effect.fn("cloud.server_self_update.make")(function* () {
+@@ -191,6 +192,11 @@ export const make = Effect.fn("cloud.server_self_update.make")(function* () {
    const update: ServerSelfUpdate["Service"]["update"] = Effect.fn(
      "cloud.server_self_update.update",
    )(function* (input, reportProgress = () => Effect.void, onHandoffAccepted = () => Effect.void) {
@@ -55,7 +55,7 @@ index 701fb7684a..2eb0713a41 100644
      const policyRefusal = managedUpdateRefusal(
        policy.document,
        capability === "boot-service" ? cliReleaseChannelOf(input.targetVersion.trim()) : undefined,
-@@ -346,6 +352,11 @@ export const make = Effect.fn("cloud.server_self_update.make")(function* () {
+@@ -363,6 +369,11 @@ export const make = Effect.fn("cloud.server_self_update.make")(function* () {
      update,
      commitDesktopUpdate: Effect.fn("ServerSelfUpdate.commitDesktopUpdate")(
        function (requestId, onHandoffAccepted) {

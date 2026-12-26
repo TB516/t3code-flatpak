@@ -42,7 +42,7 @@ index f3a993bd89..09755ac442 100644
      Effect.gen(function* () {
        const env: NodeJS.ProcessEnv = { PATH: "", SHELL: "/bin/zsh" };
 diff --git a/apps/desktop/src/app/DesktopCliCommand.ts b/apps/desktop/src/app/DesktopCliCommand.ts
-index 9402543561..050b153cbd 100644
+index 498a337aea..05d58a97f1 100644
 --- a/apps/desktop/src/app/DesktopCliCommand.ts
 +++ b/apps/desktop/src/app/DesktopCliCommand.ts
 @@ -25,6 +25,7 @@ import {

@@ -17,6 +17,9 @@ case "$name $*" in
         echo "ssh: connect to host ci-box port 22: Connection refused" >&2
         exit 255
         ;;
+    "codex --version")
+        echo "codex-cli 9.9.9"
+        ;;
     *--version*)
         echo "9.9.9 ($name test double)"
         ;;

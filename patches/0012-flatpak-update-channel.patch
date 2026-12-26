@@ -1,8 +1,8 @@
 diff --git a/apps/desktop/src/updates/DesktopUpdates.test.ts b/apps/desktop/src/updates/DesktopUpdates.test.ts
-index 74109d18e1..0bad3b0b63 100644
+index 891eddde7f..59fdd1046e 100644
 --- a/apps/desktop/src/updates/DesktopUpdates.test.ts
 +++ b/apps/desktop/src/updates/DesktopUpdates.test.ts
-@@ -50,6 +50,11 @@ describe("DesktopUpdates", () => {
+@@ -51,6 +51,11 @@ describe("DesktopUpdates", () => {
        const result = yield* updates.check("manual");
        assert.isFalse(result.checked);
        assert.equal(harness.checkCount(), 0);
@@ -15,10 +15,10 @@ index 74109d18e1..0bad3b0b63 100644
        Effect.scoped,
        Effect.provide(harness.layer),
 diff --git a/apps/desktop/src/updates/DesktopUpdates.ts b/apps/desktop/src/updates/DesktopUpdates.ts
-index 94133a1aff..464be81261 100644
+index 6e46d75c9a..49785143a9 100644
 --- a/apps/desktop/src/updates/DesktopUpdates.ts
 +++ b/apps/desktop/src/updates/DesktopUpdates.ts
-@@ -1636,6 +1636,9 @@ export const make = Effect.gen(function* () {
+@@ -1709,6 +1709,9 @@ export const make = Effect.gen(function* () {
        options?: { readonly minimumVersion?: string | undefined },
      ) {
        yield* Effect.annotateCurrentSpan({ channel: nextChannel });
@@ -29,10 +29,10 @@ index 94133a1aff..464be81261 100644
          return yield* new DesktopUpdateChannelManagedError({
            channel: nextChannel,
 diff --git a/apps/web/src/components/settings/SettingsPanels.tsx b/apps/web/src/components/settings/SettingsPanels.tsx
-index 7f736e2696..bdc6c05b3d 100644
+index 7cb7dc2b2e..e745bb9cc3 100644
 --- a/apps/web/src/components/settings/SettingsPanels.tsx
 +++ b/apps/web/src/components/settings/SettingsPanels.tsx
-@@ -392,6 +392,8 @@ function AboutVersionSection() {
+@@ -391,6 +391,8 @@ function AboutVersionSection() {
                    <T>Review</T>
                  </Button>
                </>
@@ -41,7 +41,7 @@ index 7f736e2696..bdc6c05b3d 100644
              ) : (
                gt`Switches this app and every connected machine whose database the target release supports.`
              )
-@@ -400,6 +402,9 @@ function AboutVersionSection() {
+@@ -399,6 +401,9 @@ function AboutVersionSection() {
            control={
              <Select
                value={selectedUpdateChannel}
@@ -51,7 +51,7 @@ index 7f736e2696..bdc6c05b3d 100644
                onValueChange={(value) => {
                  if (value !== selectedUpdateChannel) {
                    setSwitchChannel(value as DesktopUpdateChannel);
-@@ -410,7 +415,9 @@ function AboutVersionSection() {
+@@ -409,7 +414,9 @@ function AboutVersionSection() {
                  size="sm"
                  className="w-full sm:w-40"
                  aria-label={gt`Update track`}

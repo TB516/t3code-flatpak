@@ -1,8 +1,8 @@
 diff --git a/apps/server/src/process/externalLauncher.test.ts b/apps/server/src/process/externalLauncher.test.ts
-index 93f18e3d57..1a977101d1 100644
+index fa815054f5..428377efda 100644
 --- a/apps/server/src/process/externalLauncher.test.ts
 +++ b/apps/server/src/process/externalLauncher.test.ts
-@@ -660,6 +660,55 @@ it.live.skipIf(!windowsHost)("opens Windows folders through the default shell ha
+@@ -665,6 +665,55 @@ it.live.skipIf(!windowsHost)("opens Windows folders through the default shell ha
    }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
  );
  
@@ -59,7 +59,7 @@ index 93f18e3d57..1a977101d1 100644
    "reveals a WSL file in Windows File Explorer through its UNC path",
    () =>
 diff --git a/apps/server/src/process/externalLauncher.ts b/apps/server/src/process/externalLauncher.ts
-index 9d4540e274..c38f5ee0b9 100644
+index b3029a1318..a7773468be 100644
 --- a/apps/server/src/process/externalLauncher.ts
 +++ b/apps/server/src/process/externalLauncher.ts
 @@ -132,6 +132,67 @@ const CommandLookupEnvConfig = Config.all({
